@@ -1,6 +1,6 @@
-# Live Translate Captions · HACHI Archive
+# Live Translate Captions
 
-[下載 Chrome 測試版 ZIP / Chrome テスト版をダウンロード](https://github.com/theMeisters/hachi-archive-captions/releases/latest/download/hachi-archive-captions.zip) · [更新紀錄 / リリース](https://github.com/theMeisters/hachi-archive-captions/releases) · [隱私 / プライバシー](PRIVACY.md)
+[下載 Chrome 測試版 ZIP / Chrome テスト版をダウンロード](https://github.com/theMeisters/Live-Translate-Captions/releases/latest/download/hachi-archive-captions.zip) · [更新紀錄 / リリース](https://github.com/theMeisters/Live-Translate-Captions/releases) · [隱私 / プライバシー](PRIVACY.md)
 
 [HACHI Archive](https://hachi-archive.pages.dev/) 非官方即時翻譯字幕。適用於電腦版 Chrome 116 以上。這是手動安裝的測試版，未經 Chrome 線上應用程式商店審核，不會自動更新。
 

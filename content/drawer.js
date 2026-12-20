@@ -39,11 +39,13 @@
   const style = document.createElement("style");
   style.textContent = `
     :host{all:initial;display:block}
-    #drawer{position:relative;width:100%;height:100%;overflow:hidden;border-left:1px solid #3c4043;border-radius:18px 0 0 18px;background:#252c34;pointer-events:auto;transform:translateX(100%);transition:transform .38s cubic-bezier(.22,1,.36,1);filter:drop-shadow(-10px 0 24px rgba(0,0,0,.42))}
+    #drawer{--drawer-bg:#33343e;--drawer-line:#f8f8fa40;--drawer-fg:#d3d8e6;--drawer-hover:#595b65;color-scheme:dark}
+    #drawer[data-theme="light"]{--drawer-bg:#f4f4f4;--drawer-line:#cdd2db;--drawer-fg:#454545;--drawer-hover:#e6eaf0;color-scheme:light}
+    #drawer{position:relative;width:100%;height:100%;overflow:hidden;border-left:1px solid var(--drawer-line);border-radius:18px 0 0 18px;background:var(--drawer-bg);pointer-events:auto;transform:translateX(100%);transition:transform .38s cubic-bezier(.22,1,.36,1);filter:drop-shadow(-10px 0 24px rgba(0,0,0,.42))}
     :host(.open) #drawer{transform:translateX(0)}
-    #close{position:absolute;z-index:1;top:14px;right:calc(16px - var(--host-rg,0px));width:30px;height:30px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#f1f1f1;font:22px/1 Arial,sans-serif;cursor:pointer;opacity:.72}
-    #close:hover{background:rgba(0,0,0,.7);opacity:1}
-    iframe{display:block;width:100%;height:100%;border:0;background:#252c34}
+    #close{position:absolute;z-index:1;top:14px;right:calc(16px - var(--host-rg,0px));width:30px;height:30px;display:grid;place-items:center;padding:0;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--drawer-fg);font:22px/1 Arial,sans-serif;cursor:pointer;opacity:.72}
+    #close:hover{background:var(--drawer-hover);border-color:var(--drawer-line);box-shadow:inset 0 1px 0 #ffffff29;opacity:1}
+    iframe{display:block;width:100%;height:100%;border:0;background:var(--drawer-bg)}
   `;
   const initialRg = measureHostRightGutter();
   const drawer = document.createElement("section");
@@ -59,6 +61,18 @@
   frame.title = "即時翻譯字幕控制面板";
   frame.src = `${chrome.runtime.getURL("popup/popup.html")}?drawer=1&rg=${initialRg}`;
   const frameOrigin = new URL(frame.src).origin;
+  // Chrome propagates the embedding frame's color scheme to its media queries.
+  const systemDark = matchMedia("(prefers-color-scheme: dark)");
+  const onArchive = (globalThis.__HACHI_ARCHIVE__?.origins || []).includes(location.origin) ||
+    Boolean(document.querySelector("#hachi-translate-settings"));
+  function syncTheme() {
+    const theme = onArchive && document.documentElement.dataset.theme;
+    drawer.dataset.theme = theme === "light" || theme === "dark" ? theme : systemDark.matches ? "dark" : "light";
+  }
+  const themeObserver = new MutationObserver(syncTheme);
+  if (onArchive) themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  systemDark.addEventListener("change", syncTheme);
+  syncTheme();
   drawer.append(closeButton, frame);
   shadow.append(style, drawer);
 
@@ -102,6 +116,8 @@
   }
 
   function teardown() {
+    themeObserver.disconnect();
+    systemDark.removeEventListener("change", syncTheme);
     window.removeEventListener("resize", syncDrawerMetrics);
     document.removeEventListener("pointerdown", onPagePointerDown, true);
     host.remove();

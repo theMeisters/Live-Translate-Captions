@@ -19,15 +19,16 @@
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #252c34;
-        --surface: #2e3742;
-        --line: #4b5766;
-        --text: #e6ebf1;
-        --muted: #b9c2cd;
-        --primary: #53677e;
-        --primary-hover: #627991;
-        --hover: #424f5f;
-        --focus-ring: #9fb4cc;
+        --bg: #33343e;
+        --surface: #4d4f5a;
+        --line: #f8f8fa40;
+        --text: #f8f8fa;
+        --muted: #d3d8e6;
+        --primary: #c3c9d8;
+        --primary-text: #262938;
+        --primary-hover: #b8becd;
+        --hover: #595b65;
+        --focus-ring: #e7cd8e;
       }
     }
     * { box-sizing: border-box; }
@@ -69,7 +70,7 @@
     button#choose {
       background: var(--primary);
       border-color: var(--primary);
-      color: #ffffff;
+      color: var(--primary-text, #ffffff);
     }
     button#choose:hover:not(:disabled) {
       background: var(--primary-hover);
