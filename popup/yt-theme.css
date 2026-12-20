@@ -55,7 +55,7 @@ main {
   display: flex;
   flex-direction: column;
   height: 100%;
-  min-height: 700px;
+  min-height: 760px;
   margin: 0;
   padding: var(--drawer-edge) max(4px, calc(var(--drawer-edge) - var(--host-rg, 0px) - var(--body-scroll-gutter, 0px))) var(--drawer-edge) var(--drawer-edge);
   overflow: hidden;
@@ -102,3 +102,5 @@ main {
   min-height: 90px;
   height: auto;
 }
+
+body.review-consent main { height: auto; overflow: visible; }

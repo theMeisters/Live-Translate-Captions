@@ -23,7 +23,7 @@
   style.textContent = `
     :host{all:initial;color-scheme:dark}
     *{box-sizing:border-box}
-    #box{width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden;border:1px solid #f8f8fa40;border-radius:12px;background:rgba(51,52,62,var(--caption-background-alpha,1));box-shadow:0 4px 20px rgba(0,0,0,.35);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Hiragino Sans","Noto Sans TC",sans-serif;text-shadow:0 1px 2px #000}
+    #box{width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden;border:1px solid #f8f8fa40;border-radius:12px;background:rgba(15,18,24,var(--caption-background-alpha,1));box-shadow:0 4px 20px rgba(0,0,0,.35);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Hiragino Sans","Noto Sans TC",sans-serif;text-shadow:0 1px 2px #000}
     #handle{height:30px;flex:0 0 30px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:transparent;border-bottom:1px solid rgba(255,255,255,.12);cursor:move;user-select:none;touch-action:none;font-size:12px;color:#d3d8e6;text-shadow:none}
     #handle-left{min-width:0;display:flex;align-items:center;gap:4px}
     #window-actions{display:flex;align-items:center;gap:4px;opacity:0;pointer-events:none;transition:opacity .18s ease}
@@ -52,7 +52,7 @@
     }
     .window-button:active{transform:scale(.94);box-shadow:var(--control-press)}
     .window-button:focus-visible,#current:focus-visible{outline:2px solid #e7cd8e;outline-offset:2px}
-    #box.minimized{border:0;border-radius:50%;background:#33343e;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+    #box.minimized{border:0;border-radius:50%;background:#191f28;box-shadow:0 2px 10px rgba(0,0,0,.45)}
     #box.minimized #handle{width:30px;height:30px;flex:0 0 30px;justify-content:center;padding:0;border:0;border-radius:50%;cursor:pointer}
     #box.minimized #handle-left,#box.minimized #window-actions{width:30px;height:30px;justify-content:center;gap:0}
     #box.minimized #stop,#box.minimized #current{display:none}

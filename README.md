@@ -4,6 +4,10 @@
 
 [HACHI Archive](https://hachi-archive.pages.dev/) 非官方即時翻譯字幕。適用於電腦版 Chrome 116 以上。這是手動安裝的測試版，未經 Chrome 線上應用程式商店審核，不會自動更新。
 
+## v1.9.17 使用前須知
+
+此版供符合 [Gemini API 條款](https://ai.google.dev/gemini-api/terms) 的成年人進行專業或商業用途評估。請勿用於私人通訊或面向未成年人的服務。請先看[資料處理說明](PRIVACY.md)。首次開啟面板請確認音訊傳送，按「同意傳送音訊」後再手動開始。不同意可選「暫不同意」。停止後可在設定撤回。YouTube 使用深灰字幕底，Archive 深色主題沿用站內灰藍底。
+
 ## 第一次安裝
 
 1. 下載上方 ZIP，解壓縮到固定資料夾。載入後請保留這個資料夾。
@@ -16,11 +20,13 @@
 
 若快捷鍵無效或想換按鍵，請在插件設定中點「開關面板快捷鍵」右側的按鈕，或開啟 `chrome://extensions/shortcuts`，在 Live Translate Captions 下設定「啟用擴充功能」。
 
-Google 會接收翻譯音訊，可能產生 API 費用。請先確認自己的配額與[價格](https://ai.google.dev/gemini-api/docs/pricing)。插件要求所有網站的存取權限，安裝前請閱讀隱私說明。如不接受這些權限，無須安裝也能使用 Archive。
+Google 會接收翻譯音訊，可能產生 API 費用。請先確認自己的配額與[價格](https://ai.google.dev/gemini-api/docs/pricing)。一般網頁使用點擊或快捷鍵取得的暫時分頁權限，安裝前請閱讀隱私說明。如不接受這些權限，無須安裝也能使用 Archive。
 
 **更新**　下載新版並覆蓋原資料夾，在擴充功能管理頁按重新載入，再重新整理網站。若看不到字幕，先檢查分頁音訊、API 配額及網站存取權。回報問題前請遮住金鑰及私人內容。
 
 ## 日本語
+
+[Gemini API 規約](https://ai.google.dev/gemini-api/terms)に従い、18 歳以上の業務利用者向けに評価する版です。個人的な通話や未成年者向けのサービスには使用しないでください。初回はパネル内の説明を読み、音声送信に同意してから翻訳を開始します。停止後、設定から同意を撤回できます。
 
 HACHI Archive 用の非公式リアルタイム翻訳字幕です。PC 版 Chrome 116 以降に対応しています。Chrome ウェブストア未審査のテスト版です。自動更新はありません。
 
@@ -34,7 +40,7 @@ HACHI Archive 用の非公式リアルタイム翻訳字幕です。PC 版 Chrom
 
 キーが使えない場合や変更したい場合は、設定の「開關面板快捷鍵」の右側にあるボタン、または `chrome://extensions/shortcuts` から Live Translate Captions のショートカットを設定してください。
 
-全サイトへのアクセス権限が必要です。翻訳中の音声は Google に送信されます。[API 料金](https://ai.google.dev/gemini-api/docs/pricing)と利用枠を事前にご確認ください。更新時は元のフォルダに上書きし、拡張機能とサイトを再読み込みしてください。
+通常のページには操作時に一時的にアクセスします。翻訳中の音声は Google に送信されます。[API 料金](https://ai.google.dev/gemini-api/docs/pricing)と利用枠を事前にご確認ください。更新時は元のフォルダに上書きし、拡張機能とサイトを再読み込みしてください。
 
 ## Credits
 

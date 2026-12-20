@@ -17,9 +17,18 @@
         <span id="status">準備就緒</span>
       </div>
     </header>
-    <section class="controls"><button id="start" class="primary">開始翻譯</button><button id="stop">停止翻譯</button></section>
+    <section id="privacy" hidden aria-labelledby="privacy-title">
+      <strong id="privacy-title">開始前，請確認音訊會傳到哪裡</strong>
+      <p>按「開始翻譯」後，本分頁的全部音訊會送到 Google Gemini 產生字幕，並使用你的 API 金鑰驗證。可能產生費用。關閉面板不會停止，請按「停止翻譯」。</p>
+      <p>免費服務可能用輸入與輸出改善產品，並由人工審閱。請勿翻譯私人通話、機密或未獲授權的內容。Gemini API 限年滿 18 歲、符合地區規定的專業或商業用途。</p>
+      <p>金鑰、設定、影片網址、標題、播放時間與字幕歷史保存在本機。可在設定撤回同意，歷史與金鑰需另行清除。</p>
+      <a href="https://github.com/theMeisters/Live-Translate-Captions/blob/main/PRIVACY.md" target="_blank" rel="noreferrer">隱私權政策 ↗</a> · <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noreferrer">Gemini 條款 ↗</a>
+      <div class="privacy-actions"><button type="button" id="decline">暫不同意</button><button id="agree" class="primary" type="button">同意傳送音訊</button></div>
+    </section>
+    <section class="controls"><button id="start" disabled class="primary">開始翻譯</button><button id="stop">停止翻譯</button></section>
     <details class="settings" open>
       <summary>設定</summary>
+      <div class="shortcut-row"><span>音訊傳送</span><button id="privacy-choice" class="text-button" type="button">查看說明</button></div>
       <div class="shortcut-row">
         <span>開關面板快捷鍵</span>
         <button type="button" id="shortcut" class="text-button" title="在 Chrome 自訂快捷鍵">自訂快捷鍵 ↗</button>

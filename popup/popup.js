@@ -90,12 +90,45 @@ function showError(message = "") {
   element("error").hidden = !message;
 }
 
+let consent = false;
+const disclosure = element("privacy");
+function applyConsent(value, reveal = false) {
+  consent = value === true;
+  disclosure.hidden = consent || !reveal;
+  document.body.classList.toggle("review-consent", !disclosure.hidden);
+  element("privacy-choice").textContent = consent ? "撤回同意" : "查看說明";
+  render();
+}
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "local" && changes.audioConsentV1) applyConsent(changes.audioConsentV1.newValue);
+});
+element("agree").onclick = async () => {
+  try {
+    await chrome.storage.local.set({audioConsentV1:true});
+    applyConsent(true);
+    showError();
+  } catch { showError("無法儲存同意設定，請重試。"); }
+};
+element("decline").onclick = () => applyConsent(false);
+element("privacy-choice").onclick = async () => {
+  try {
+    if (consent) {
+      await chrome.storage.local.remove("audioConsentV1");
+      applyConsent(false);
+      return;
+    }
+    applyConsent(false, true);
+    disclosure.scrollIntoView({block:"nearest"});
+  } catch { showError("無法更新同意設定，請重試。"); }
+};
+
 function render() {
   element("status").textContent = statusLabel(translationState,running);
   element("dot").classList.toggle("active", running);
   element("dot").classList.toggle("reconnecting", running && ['connecting','disconnected','error'].includes(translationState?.phase));
   element("dot").classList.toggle("failed", translationState?.phase==='failed');
-  controls.start.disabled = running;
+  controls.start.disabled = running || !consent;
+  element("privacy-choice").disabled = running;
   controls.stop.disabled = !running;
 }
 
@@ -386,6 +419,7 @@ async function initialize() {
     syncScrollGutter(controls.historyList);
     syncBodyScrollGutter();
   }, { passive: true });
+  applyConsent((await chrome.storage.local.get("audioConsentV1")).audioConsentV1, true);
   const [settings, state] = await Promise.all([loadSettings(), send("getState")]);
   controls.apiKey.value = settings.apiKey || "";
   controls.sourceLanguage.value = settings.tabSource || "auto";

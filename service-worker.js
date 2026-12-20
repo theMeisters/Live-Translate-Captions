@@ -91,19 +91,27 @@ chrome.action.onClicked.addListener((tab) => {
 
 // YouTube changes videos without reloading the document. Observe the tab URL
 // so the new video is visible in history before its first subtitle arrives.
+function blockedMediaPage(selectedUrl) {
+  return !selectedUrl || !["http:", "https:"].includes(selectedUrl.protocol) ||
+      /(^|[.])(meet[.]google[.]com|mail[.]google[.]com|teams[.]microsoft[.]com|teams[.]live[.]com|zoom[.]us|discord[.]com|web[.]whatsapp[.]com|messenger[.]com|web[.]telegram[.]org)$/i.test(selectedUrl.hostname);
+}
+
 chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
   if(changeInfo.status==='complete') chrome.storage.session.get('mediaTrackingTabId').then(({mediaTrackingTabId})=>{
     if(tabId===mediaTrackingTabId) return chrome.scripting.executeScript({target:{tabId},files:['content/archive-hosts.js','content/media-clock.js']});
   }).catch(()=>{});
   if (!changeInfo.url) return;
-  createHistoryForNavigatedRun(tabId).catch((error) => {
+  createHistoryForNavigatedRun(tabId, changeInfo.url).catch((error) => {
     console.warn("Could not create history for the navigated video:", error);
   });
 });
 
-async function createHistoryForNavigatedRun(tabId) {
+async function createHistoryForNavigatedRun(tabId, url) {
   const { running, runTabId } = await chrome.storage.session.get(["running", "runTabId"]);
   if (!running || runTabId !== tabId) return;
+  const { translationOrigin } = await chrome.storage.session.get("translationOrigin");
+  const next = safeUrl(url);
+  if (blockedMediaPage(next) || next.origin !== translationOrigin) return stop();
 
   historyWriteQueue = historyWriteQueue
     .catch(() => {})
@@ -529,8 +537,9 @@ async function getState() {
  * activeTab check with a clear message if it was never clicked.
  */
 async function targetTab(preferredId = null) {
+  if (preferredId != null) return chrome.tabs.get(preferredId);
   const { invokedTabId } = await chrome.storage.session.get("invokedTabId");
-  for (const id of [preferredId, invokedTabId]) {
+  for (const id of [invokedTabId]) {
     if (id == null) continue;
     try {
       return await chrome.tabs.get(id);
@@ -595,10 +604,16 @@ async function currentConfig({ force = false, settings } = {}) {
 }
 
 async function start(panelTabId = null, fromArchive = false, isAllowed = () => true) {
+  if ((await chrome.storage.local.get("audioConsentV1")).audioConsentV1 !== true) {
+    throw Error("請先在此分頁用快捷鍵或工具列圖示開啟插件，在面板確認音訊傳送說明。");
+  }
   // A page drawer is not the translating page. Resolve the
   // remembered toolbar tab first, so a restart of that same page remains valid.
   const selectedTab = await targetTab(panelTabId).catch(() => null);
   const selectedUrl = safeUrl(selectedTab?.url);
+  if (blockedMediaPage(selectedUrl)) {
+    throw Error("此頁面不支援翻譯。請改用公開影音分頁，勿翻譯私人通話或訊息。");
+  }
   const startupId=crypto.randomUUID();
   if(!fromArchive&&selectedUrl&&ARCHIVE_ORIGINS.includes(selectedUrl.origin)){
     const epoch=(labStartEpoch.get(selectedTab.id)||0)+1;labStartEpoch.set(selectedTab.id,epoch);
@@ -611,7 +626,7 @@ async function start(panelTabId = null, fromArchive = false, isAllowed = () => t
   }
   await refuseSecondRun(selectedTab?.id ?? panelTabId);
   const configured=await loadSettings();
-  const settings=fromArchive?{...configured,tabEnabled:true,micEnabled:false}:configured;
+  const settings={...configured,tabEnabled:true,micEnabled:false,micToCall:false};
   if (!settings.tabEnabled && !settings.micEnabled) {
     throw new Error(t("errNoDirection"));
   }
@@ -674,6 +689,10 @@ async function start(panelTabId = null, fromArchive = false, isAllowed = () => t
   const archiveMediaContext=initialId?{id:initialId,title:tab.title||"HACHI",token:crypto.randomUUID()}:null;
   await chrome.storage.session.set({runTabId:tab?.id ?? null,runStartId:startupId,archiveMediaContext});
   if(!isAllowed())throw Error('播放器已關閉，已取消啟動翻譯。');
+  const current = safeUrl((await chrome.tabs.get(tab.id)).url);
+  if (current?.origin !== selectedUrl.origin || !(await chrome.storage.local.get("audioConsentV1")).audioConsentV1)
+    throw Error("分頁或同意設定已變更，請重新啟用翻譯。");
+  await chrome.storage.session.set({translationOrigin:current.origin});
   const started = await toOffscreen({
     type: "start",
     mediaContext:archiveMediaContext,
@@ -691,6 +710,11 @@ async function start(panelTabId = null, fromArchive = false, isAllowed = () => t
     throw Error('播放器已關閉，已取消啟動翻譯。');
   }
   if (!started.ok) {await stop().catch(()=>{});throw new Error(started.error)}
+  if (safeUrl((await chrome.tabs.get(tab.id).catch(()=>null))?.url)?.origin !== selectedUrl.origin ||
+      (await chrome.storage.local.get("audioConsentV1")).audioConsentV1 !== true) {
+    await stop();
+    throw Error("分頁或同意設定已變更，已停止翻譯。");
+  }
 
   // Create the video row at the beginning of a successful run. Waiting for the
   // first completed sentence made an active video invisible in the panel.
