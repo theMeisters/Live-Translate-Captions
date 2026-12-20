@@ -65,7 +65,8 @@ main { padding: 16px; }
 #privacy{flex:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;font-size:13px;line-height:1.55}
 #privacy strong,#privacy a{color:var(--accent)}
 #privacy p{margin:8px 0}
-.privacy-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#consent-row[hidden]{display:none}
+.privacy-actions{display:flex;margin-top:12px}
 .privacy-actions button{flex:auto;font-size:13px}
 .app-header {
   display: flex;

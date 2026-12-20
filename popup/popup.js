@@ -92,11 +92,11 @@ function showError(message = "") {
 
 let consent = false;
 const disclosure = element("privacy");
-function applyConsent(value, reveal = false) {
+function applyConsent(value) {
   consent = value === true;
-  disclosure.hidden = consent || !reveal;
+  disclosure.hidden = consent;
   document.body.classList.toggle("review-consent", !disclosure.hidden);
-  element("privacy-choice").textContent = consent ? "撤回同意" : "查看說明";
+  element("consent-row").hidden = !consent;
   render();
 }
 chrome.storage.onChanged.addListener((changes, area) => {
@@ -109,17 +109,13 @@ element("agree").onclick = async () => {
     showError();
   } catch { showError("無法儲存同意設定，請重試。"); }
 };
-element("decline").onclick = () => applyConsent(false);
 element("privacy-choice").onclick = async () => {
+  if (running || !consent) return;
   try {
-    if (consent) {
-      await chrome.storage.local.remove("audioConsentV1");
-      applyConsent(false);
-      return;
-    }
-    applyConsent(false, true);
+    await chrome.storage.local.remove("audioConsentV1");
+    applyConsent(false);
     disclosure.scrollIntoView({block:"nearest"});
-  } catch { showError("無法更新同意設定，請重試。"); }
+  } catch { showError("無法撤回同意，請重試。"); }
 };
 
 function render() {
@@ -419,7 +415,7 @@ async function initialize() {
     syncScrollGutter(controls.historyList);
     syncBodyScrollGutter();
   }, { passive: true });
-  applyConsent((await chrome.storage.local.get("audioConsentV1")).audioConsentV1, true);
+  applyConsent((await chrome.storage.local.get("audioConsentV1")).audioConsentV1);
   const [settings, state] = await Promise.all([loadSettings(), send("getState")]);
   controls.apiKey.value = settings.apiKey || "";
   controls.sourceLanguage.value = settings.tabSource || "auto";
