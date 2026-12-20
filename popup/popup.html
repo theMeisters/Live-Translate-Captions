@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="history-replay.css">
+  <link rel="stylesheet" href="yt-theme.css">
+  <title>Live Translate Captions</title>
+</head>
+<body>
+  <main>
+    <header class="app-header">
+      <div><h1>即時翻譯字幕</h1><p id="status" role="status" aria-live="polite">準備就緒</p></div>
+      <span id="dot" aria-hidden="true"></span>
+    </header>
+    <section class="controls"><button id="start" class="primary">開始翻譯</button><button id="stop">停止翻譯</button></section>
+    <details class="settings" open>
+      <summary>設定</summary>
+      <label><span>Gemini API key</span><input id="apiKey" type="password" autocomplete="off" placeholder="AIza…"></label>
+      <label><span>輸入語言</span><select id="sourceLanguage"></select></label>
+      <label><span>輸出語言</span><select id="targetLanguage"></select></label>
+      <label class="toggle-row"><span><b>3.8 Live 備援</b><small>關閉時使用最低延遲 3.5 Translate</small></span><input id="alternativeModel" type="checkbox" role="switch"></label>
+      <label class="toggle-row"><span><b>顯示原文</b><small>原文與譯文雙語顯示</small></span><input id="showOriginal" type="checkbox" role="switch"></label>
+      <label class="toggle-row"><span><b>透明背景</b><small>靜止時隱藏背景與框線，拖曳時顯示淡背景</small></span><input id="captionOpacity" type="checkbox" role="switch"></label>
+      <label class="toggle-row"><span><b>精簡字幕</b><small>字幕框只顯示最近三段，完整內容留在回放</small></span><input id="compactCaptions" type="checkbox" role="switch" checked></label>
+    </details>
+    <section class="history-section">
+      <div class="section-heading"><h2>歷史紀錄</h2><button id="clearHistory" class="text-button">清除紀錄</button></div>
+      <div id="historyList" class="history-list" aria-label="字幕歷史紀錄"></div>
+    </section>
+    <p id="error" role="alert" hidden></p>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,529 @@
+{
+  "extName": { "message": "Interpretab" },
+  "extDescription": {
+    "message": "Hear any tab in your language, spoken and subtitled in real time."
+  },
+
+  "panelTitle": { "message": "Interpretab" },
+  "statusIdle": { "message": "Idle" },
+  "statusConnecting": { "message": "Connecting…" },
+  "statusConnected": { "message": "Connected" },
+  "statusReconnecting": { "message": "Reconnecting…" },
+  "statusStopped": { "message": "Stopped" },
+  "statusError": { "message": "Error" },
+
+  "panelStepKey": {
+    "message": "Interpretab needs <b>your own Gemini key</b> to translate. Get a free one at <a1>Google AI Studio</a1>, then paste it into <a2>Options</a2>.",
+    "description": "First of the ordered next-step banners: shown until a key is saved. <a1> is AI Studio, <a2> opens this extension's Options page."
+  },
+  "panelStepDirection": {
+    "message": "Nothing is switched on yet. Turn on <b>Tab audio</b>, <b>Microphone</b>, or both.",
+    "description": "Next-step banner shown once a key is saved and neither direction is on, which is also when Start is disabled. The two bold names are the headings of the panel's two sections."
+  },
+  "panelStepMic": {
+    "message": "Chrome has to let Interpretab use your microphone. You allow that once, in <a1>Options</a1>.",
+    "description": "Next-step banner shown when the microphone direction is on and Chrome has not granted the microphone, and the second step on the card panelStepLinksPrep opens. <a1> opens this extension's Options page at its Microphone section — a side panel cannot show the permission prompt itself."
+  },
+  "panelRunningOn": {
+    "message": "Interpretab is running on “{1}”, and it runs on one tab at a time. Its controls are on that tab — Stop works from here.",
+    "description": "{1} is the title of the tab the run is on."
+  },
+  "panelRunningElsewhere": {
+    "message": "Interpretab is running on another tab, and it runs on one tab at a time. Its controls are on that tab — Stop works from here.",
+    "description": "The same as panelRunningOn, for when the tab's title could not be read."
+  },
+
+  "panelTabDirection": { "message": "<b>Tab audio</b> — this tab, into your language" },
+  "panelInto": {
+    "message": "into",
+    "description": "Reads as a sentence with the language dropdown after it: 'into [Japanese]'."
+  },
+  "panelTabTargetTitle": { "message": "Language you want to hear" },
+  "panelSourceDetected": {
+    "message": "— original language detected for you",
+    "description": "Follows the target language dropdown. The language being translated from is not chosen by the user."
+  },
+  "panelDuckLevel": {
+    "message": "How loud the original stays",
+    "description": "Slider: how loud the tab's own sound stays while the translated voice is speaking over it."
+  },
+  "panelPageSubtitles": { "message": "Subtitles on the page" },
+
+  "panelMicDirection": { "message": "<b>Microphone</b> — what is said in the room, translated out loud" },
+  "panelMicModeTitle": { "message": "How your microphone is translated" },
+  "panelMicModeSimul": { "message": "Simultaneous — you, as you speak" },
+  "panelMicModeConversation": { "message": "Two-way conversation" },
+  "panelMicSourceTitle": { "message": "The language you speak" },
+  "panelMicNoteMuted": {
+    "message": "The translated voice is <b>muted</b>. Press the unmute button to hear it through your speakers.",
+    "description": "The whole of the note while the sound button is off, and nothing when it is on."
+  },
+  "panelMicNoteConversation": {
+    "message": "For two people sharing one microphone: it hears one of your two languages and speaks the other, out loud through <b>your speakers</b>, which is the point of this mode. Keep the microphone away from the speakers, or it will hear itself."
+  },
+  "panelPrepPhones": {
+    "message": "Plug headphones in first. This half starts translating while you are still speaking, so it cannot switch your microphone off while it talks — through a speaker it hears its own voice and starts translating that too.",
+    "description": "First of the four steps on the card panelStepLinksPrep opens."
+  },
+  "panelPrepTheirs": {
+    "message": "Turn <b>Tab audio</b> on and set it to <b>your own</b> language. That is the half which translates what the other side says.",
+    "description": "Third step: the Tab audio half."
+  },
+  "panelPrepYours": {
+    "message": "Turn <b>Microphone</b> on and set it to <b>their</b> language. That is this half, the second of the two cards above.",
+    "description": "Fourth step: the Microphone half, the one the card hangs off."
+  },
+
+  "panelMicToCall": {
+    "message": "Send the translation into this Meet call",
+    "description": "Checkbox, shown only on a meet.google.com tab."
+  },
+  "panelMicToCallNote": {
+    "message": "While this is on, that voice goes into the call instead of out of this computer, and its subtitles here are off.",
+    "description": "What the switch does. The steps behind it are panelStepLinksMeet."
+  },
+  "panelStepLinksLead": {
+    "message": "To use, see: ",
+    "description": "Opens the line that offers the two step cards, at the foot of the microphone card."
+  },
+  "panelStepLinksPrep": {
+    "message": "<a1>What to do before the call</a1>",
+    "description": "The first of the two, shown in simultaneous mode. Opens panelPrepPhones to panelPrepYours."
+  },
+  "panelStepLinksAnd": {
+    "message": " and ",
+    "description": "Between the two links, and only when both are there. Carries its own spaces: Japanese puts none around と, and Arabic none after و."
+  },
+  "panelStepLinksMeet": {
+    "message": "<a1>What to do in Meet</a1>",
+    "description": "The second, shown on a Meet tab with the switch on. Opens panelMeetJoin to panelMeetTalk."
+  },
+
+  "panelMeetJoin": {
+    "message": "Join the meeting in this tab.",
+    "description": "First of the four steps on the Meet card, which the link in panelMicToCallNote opens."
+  },
+  "panelMeetStart": {
+    "message": "Press <b>Start</b>. Meet is given the translated microphone by the run starting, so its list has nothing new in it before that."
+  },
+  "panelMeetPick": {
+    "message": "In Meet, open <b>Settings → Audio</b> and pick <b>Interpretab (translated)</b> as the microphone. Turn <b>Studio Sound</b> off while you are in there. On Bluetooth headphones, check that Meet is playing through them too."
+  },
+  "panelMeetTalk": {
+    "message": "Talk. The far end hears the translation about three seconds later, with your own voice mixed in quietly underneath, so the call hears you as well as the interpreter."
+  },
+  "panelMeetNext": {
+    "message": "Next",
+    "description": "Walks the Meet card on to its next step. Same word as the guide slideshow's."
+  },
+  "panelClose": {
+    "message": "Close",
+    "description": "Folds either step card away again, on its last step."
+  },
+
+  "panelStart": { "message": "Start" },
+  "panelStop": { "message": "Stop" },
+  "panelOptions": { "message": "Options" },
+
+  "panelCostNote": {
+    "message": "Running both at once is two translations at once, so Google charges about twice as much."
+  },
+  "panelUsagePaid": {
+    "message": "<b>{1}</b> so far, <b>{2}</b> of Gemini usage this run — an estimate, not your actual bill.",
+    "description": "{1} is how long the run has been going, {2} a rough cost. The closing disclaimer is not optional: a figure in dollars reads as a bill without it."
+  },
+  "panelUsageFree": {
+    "message": "<b>{1}</b> so far, <b>{2}</b> of total usage. Google charges nothing for this on the free plan.",
+    "description": "{1} is how long the run has been going, {2} the audio it has moved, sent and received added together. Must contain no price: the free tier is charged nothing."
+  },
+  "panelUsageTip": {
+    "message": "Started {1} ago. Since then it has sent {2} of audio to Google and got {3} back, and both are charged for.",
+    "description": "Tooltip on the usage line. {1} elapsed, {2} audio sent, {3} audio received."
+  },
+  "panelUsageTipPaid": {
+    "message": "The figure uses Google's published prices as they stood in August 2026, not anything read from your account, and prices change."
+  },
+  "panelUsageTipFree": {
+    "message": "Your key is set to Free on the Options page, and Google charges nothing on the free plan, so there is no cost to show. If the key's Google account has a payment method on it, set the plan to Paid there and this line will estimate what the run costs."
+  },
+  "durationSeconds": {
+    "message": "{1}s",
+    "description": "A duration under a minute. {1} is a whole number of seconds."
+  },
+  "durationMinutes": {
+    "message": "{1} min",
+    "description": "A duration of a minute or more, rounded. {1} is a whole number of minutes."
+  },
+
+  "panelMuteMic": { "message": "Mute the microphone" },
+  "panelUnmuteMic": { "message": "Unmute the microphone" },
+  "panelMuteSound": { "message": "Mute the translated voice" },
+  "panelUnmuteSound": { "message": "Unmute the translated voice" },
+  "panelMuteOffElsewhere": {
+    "message": "The run is on another tab.",
+    "description": "Why a mute button is greyed out."
+  },
+  "panelMuteOffMic": { "message": "The microphone is switched off." },
+  "panelMuteOffSound": { "message": "Nothing is switched on yet." },
+
+  "panelLangPopular": {
+    "message": "Popular",
+    "description": "Heading for the first group of a language dropdown."
+  },
+  "panelLangAll": { "message": "All languages" },
+  "panelDirTab": {
+    "message": "tab",
+    "description": "Names the tab-audio direction inside panelHeard and panelTranslated."
+  },
+  "panelDirMic": { "message": "mic" },
+  "panelHeard": {
+    "message": "heard ({1})",
+    "description": "Tag on a transcript line carrying what was said. {1} is panelDirTab or panelDirMic."
+  },
+  "panelTranslated": {
+    "message": "translation ({1})",
+    "description": "Tag on a transcript line carrying the translation. {1} is panelDirTab or panelDirMic."
+  },
+  "panelCaptionsUnavailable": { "message": "Subtitles can't be shown on this page." },
+  "panelCaptionsStopped": { "message": "Subtitles stopped reaching this page." },
+
+  "updateRequiredTitle": {
+    "message": "This version of Interpretab can no longer translate. Update it to carry on."
+  },
+  "updateRequiredSteps": {
+    "message": "Chrome usually updates extensions by itself within a few hours. To do it now: open <code>chrome://extensions</code>, turn on <b>Developer mode</b>, then click <b>Update</b>.",
+    "description": "Steps to update the extension by hand. The <code> content is a Chrome address and must not be translated; the two <b> spans are Chrome's own UI labels, so use whatever Chrome calls them in this language."
+  },
+  "updateRequiredMore": { "message": "What happened?" },
+  "updateRequiredShort": {
+    "message": "Interpretab needs updating before it can translate again.",
+    "description": "The same verdict as updateRequiredTitle in one line, for the error thrown when Start is pressed on a withdrawn version."
+  },
+
+  "optTitle": { "message": "Interpretab — Options" },
+  "optHeading": { "message": "Interpretab options" },
+
+  "optStartHeading": {
+    "message": "Get started in 5 minutes",
+    "description": "Title of the card that walks a new reader through the install. The same words as the matching section of the user guide, and the nine steps under it are that section's."
+  },
+  "optStartStep1": {
+    "message": "Interpretab translates with Google's Gemini, and Gemini needs an API key of your own. Getting one is free: open <a1>Google AI Studio</a1> and sign in with a Google account.",
+    "description": "Step 1 of 9. These are the user guide's install steps, redrawn on this page — but starting at its second one, because whoever is reading this has already installed the extension. Keep them in step with docs/_data/install.yml, where this is step 2."
+  },
+  "optStartStep2": {
+    "message": "The page lists the keys you have, which on a new account is none. Press <b>Create API key</b>."
+  },
+  "optStartStep3": {
+    "message": "A key needs a name, and a Google Cloud project to belong to. Type <b>Interpretab</b> as the name. Underneath it, an account that has never used the API has nothing to choose from: <b>No Cloud Projects Available</b>."
+  },
+  "optStartStep4": {
+    "message": "Open that list and pick <b>Create project</b>. The name it fills in for you is in your own language, and the field takes Latin letters only — clear it, type <b>Interpretab</b>, and press <b>Create project</b>."
+  },
+  "optStartStep5": {
+    "message": "The key dialog comes back with the new project in it. Press <b>Create key</b> and the key appears — press <b>Copy key</b>. It stays on the API keys page, so you can come back for it later."
+  },
+  "optStartStep6": {
+    "message": "Interpretab's <b>Options</b> page opens by itself the first time, and the <b>Options</b> button at the bottom of the side panel opens it again. Paste the key into <b>Gemini API key</b>. It is kept in this browser and goes to nobody but Google."
+  },
+  "optStartStep7": {
+    "message": "Open the page you want translated — a video with talking in it on <a1>youtube.com</a1> is the easiest first test. A new extension has no icon on the toolbar yet: click Chrome's <b>puzzle-piece button</b>, find <b>Interpretab</b> in the list, and press the pin beside it."
+  },
+  "optStartStep8": {
+    "message": "The icon is on the toolbar now. <b>Click it, on the tab you want translated.</b> That click is how you give permission to listen to the tab; skip it and you get an error."
+  },
+  "optStartStep9": {
+    "message": "Pick your language in the side panel and press <b>Start</b>. Play the video: the voice comes back in that language. If you hear no translation, pick a language other than the one the video is already in."
+  },
+  "optStartCreateApiKey": {
+    "message": "Create API key",
+    "description": "Drawn on a button in the picture beside step 2. Not ours: it is what Google AI Studio itself calls that button in this language, so use AI Studio's own wording rather than translating this."
+  },
+  "optStartCreateKey": {
+    "message": "Create key",
+    "description": "As optStartCreateApiKey: AI Studio's own label, drawn in the picture beside step 3."
+  },
+  "optStartCreateProject": {
+    "message": "Create project",
+    "description": "As optStartCreateApiKey: AI Studio's own label, drawn beside steps 4 and 5."
+  },
+  "optStartCopyKey": {
+    "message": "Copy key",
+    "description": "As optStartCreateApiKey: AI Studio's own label, drawn beside step 5."
+  },
+
+  "optSetupHeading": {
+    "message": "Before you start",
+    "description": "Group label over the three settings a first run needs: the key, the plan, and Chrome's microphone permission. It labels the section headings under it rather than a control of its own."
+  },
+  "optRestHeading": {
+    "message": "Everything else",
+    "description": "Group label over the rest of the page — the settings that already have a working default."
+  },
+  "optRestNote": {
+    "message": "These are all set to something that works. Come back and change one if it turns out not to suit you."
+  },
+  "optMicTranslationHeading": {
+    "message": "Microphone translation",
+    "description": "Group label over the settings that shape what the Microphone direction says and how it says it: the voice and the glossary. It labels the section headings under it rather than a control of its own."
+  },
+  "optMicTranslationNote": {
+    "message": "Settings for the <b>Microphone</b> direction. A change applies the next time you press Start."
+  },
+
+  "optKeyHeading": { "message": "Gemini API key" },
+  "optKeyNote": {
+    "message": "Interpretab has no server of its own: your audio goes straight from this browser to Google, using your own key — get a free one at <a1>Google AI Studio</a1>. The <a2>user guide</a2> covers looking after the key, and how the free and paid plans differ.",
+    "description": "The first link goes to AI Studio's key page, the second to the user guide."
+  },
+  "optKeyPlaceholder": {
+    "message": "Paste your key here",
+    "description": "Deliberately names no key format: Google has issued two, and a hint for one tells holders of the other to look for something they do not have."
+  },
+  "optShow": { "message": "Show" },
+  "optHide": { "message": "Hide" },
+  "optKeyNone": { "message": "No key yet. Interpretab cannot start without one." },
+  "optKeyStray": { "message": "Saved, but that does not look like a key. Did something else get pasted in?" },
+  "optKeyShort": { "message": "Saved, but that looks too short — is some of the key missing?" },
+  "optKeySaved": { "message": "Key saved in this browser." },
+
+  "optPlanHeading": { "message": "Gemini API plan" },
+  "optPlanNote": {
+    "message": "Google does not tell Interpretab whether your key is free or paid, so please say which it is. On <b>Free</b> the side panel shows how long you have been translating; on <b>Paid</b> it also estimates what that has cost."
+  },
+  "optPlanFree": { "message": "Free — Google charges nothing for this key" },
+  "optPlanPaid": { "message": "Paid — pay as you go, billed to your account" },
+
+  "optVoiceHeading": { "message": "Voice" },
+  "optVoiceNote": {
+    "message": "The voice the translation is spoken in. It cannot change while a translation is running, so a new one is used the next time you press Start."
+  },
+  "optVoiceOption": {
+    "message": "{1} — {2}",
+    "description": "One entry in the voice dropdown. {1} is Google's name for the voice, which is not translated; {2} is one of the voice* words below."
+  },
+  "voiceBright": { "message": "Bright" },
+  "voiceUpbeat": { "message": "Upbeat" },
+  "voiceInformative": { "message": "Informative" },
+  "voiceFirm": { "message": "Firm" },
+  "voiceExcitable": { "message": "Excitable" },
+  "voiceYouthful": { "message": "Youthful" },
+  "voiceBreezy": { "message": "Breezy" },
+  "voiceEasygoing": { "message": "Easy-going" },
+  "voiceBreathy": { "message": "Breathy" },
+  "voiceClear": { "message": "Clear" },
+  "voiceSmooth": { "message": "Smooth" },
+  "voiceGravelly": { "message": "Gravelly" },
+  "voiceSoft": { "message": "Soft" },
+  "voiceEven": { "message": "Even" },
+  "voiceMature": { "message": "Mature" },
+  "voiceForward": { "message": "Forward" },
+  "voiceFriendly": { "message": "Friendly" },
+  "voiceCasual": { "message": "Casual" },
+  "voiceGentle": { "message": "Gentle" },
+  "voiceLively": { "message": "Lively" },
+  "voiceKnowledgeable": { "message": "Knowledgeable" },
+  "voiceWarm": { "message": "Warm" },
+
+  "optSizeHeading": { "message": "Subtitle size" },
+  "optSizeNote": {
+    "message": "How big the subtitles on the page are."
+  },
+  "optSizePx": { "message": "{1} px", "description": "{1} is a number of pixels." },
+  "optSizePreview": {
+    "message": "The quick brown fox — 素早い茶色の狐",
+    "description": "Sample text under the size slider. Should show both a Latin and a CJK line if the language has one, since the two set at different heights."
+  },
+
+  "optMicHeading": { "message": "Microphone access" },
+  "optMicNote": {
+    "message": "Only needed if you want your own voice translated, and only the first time. Chrome will not show its permission window over the side panel, so the button is here instead — and what you allow here covers the whole of Interpretab.",
+    "description": "Under the Microphone access heading. The condition comes first because this section sits in the group a first run is told to work through, and it is the one entry there that not everybody needs."
+  },
+  "optMicGrant": { "message": "Allow the microphone" },
+  "optMicGranted": { "message": "Allowed." },
+  "optMicNotGranted": {
+    "message": "Not allowed yet."
+  },
+  "optMicBlocked": {
+    "message": "Chrome is blocking the microphone. Open Chrome's microphone settings, take Interpretab off the blocked list, and come back here.",
+    "description": "Shown instead of optMicNotGranted once the permission state is 'denied', which the Allow button can no longer change: Chrome does not prompt a second time."
+  },
+  "optMicDenied": {
+    "message": "Chrome did not allow the microphone ({1}).",
+    "description": "{1} is a DOMException name, e.g. 'NotAllowedError'."
+  },
+
+  "optInputHeading": { "message": "Audio input" },
+  "optInputNote": {
+    "message": "Which microphone <b>Microphone</b> listens to. Left on the system default, your computer picks — and it sometimes picks one you never speak into, such as a monitor or a headset you have unplugged. Nothing looks wrong when that happens: the panel goes green, you talk, and nothing is ever translated. Pick the right microphone here if that happens. Applies the next time you press Start."
+  },
+  "optInputSystem": { "message": "System default — whichever microphone your computer is using" },
+  "optInputAnonymous": {
+    "message": "Microphone {1}…",
+    "description": "A device whose name Chrome withholds until the microphone is granted. {1} is the start of its id."
+  },
+  "optInputNone": { "message": "No microphones visible." },
+  "optInputMissing": {
+    "message": "That microphone is not connected, so the system default will be used."
+  },
+  "optInputSaved": { "message": "Saved. Applies the next time you press Start." },
+  "optInputCleared": { "message": "Saved. The system default microphone will be used." },
+
+  "optOutputHeading": { "message": "Audio output" },
+  "optOutputNote": {
+    "message": "Where the voice from <b>Microphone</b> is played. The one from Tab audio always comes out of your usual speakers, since that is what you are listening to. Applies the next time you press Start."
+  },
+  "optOutputSystem": { "message": "System default — the speakers you are using" },
+  "optOutputAnonymous": { "message": "Output {1}…" },
+  "optOutputNone": { "message": "No output devices visible." },
+  "optOutputMissing": {
+    "message": "That device is not connected, so the speakers will be used instead."
+  },
+  "optOutputSaved": {
+    "message": "Saved. Applies the next time you press Start — and whichever app should hear this voice has to be set to listen to that device too."
+  },
+  "optOutputCleared": { "message": "Saved. The translated voice will play on the speakers." },
+
+  "optDeviceListFailed": {
+    "message": "Could not see your audio devices ({1}).",
+    "description": "{1} is a DOMException name."
+  },
+  "optDeviceNamesHidden": { "message": "Allow the microphone above to see the device names." },
+  "optDeviceSavedMissing": { "message": "Saved device — not connected right now" },
+
+  "optConfigHeading": { "message": "Model updates" },
+  "optConfigLabel": { "message": "Check for new model names and prices" },
+  "optConfigNote": {
+    "message": "Google retires Gemini Live models on a few weeks' notice, which is shorter than a Chrome Web Store review. So Interpretab reads a small <a1>configuration file</a1> on its own site a few times a day: model names, what they cost, and whether this version still works. Nothing is sent with the request — no key, no usage, nothing about you. Turn it off and Interpretab reaches nobody but Google, and keeps the model list it shipped with, including when that means missing the notice to update.",
+    "description": "<a1> links to the configuration file itself, on GitHub."
+  },
+
+  "optModelHeading": { "message": "Which model to run" },
+  "optModelNote": {
+    "message": "Every session starts on the model Interpretab has been tested against. Google publishes the next one months before it switches the old one off, and this is where to take it early — nothing here has translated anything through it yet, so it may be worse, or refuse to connect. Per mode, because the two modes run different models. Applies the next time you press Start."
+  },
+  "optModelSimul": { "message": "Tab audio, and simultaneous mode" },
+  "optModelConversation": { "message": "Two-way conversation" },
+  "optModelAuto": {
+    "message": "Recommended — {1}",
+    "description": "The first entry in the model dropdown. {1} is a Gemini model name and is never translated."
+  },
+  "optModelNew": {
+    "message": "{1} — new",
+    "description": "A model that appeared after the recommended one. {1} is a Gemini model name."
+  },
+  "optModelRetiring": {
+    "message": "{1} — until {2}",
+    "description": "{1} is a Gemini model name; {2} is the date Google switches it off, as 2026-08-25."
+  },
+  "optModelSaved": { "message": "Saved. Applies the next time you press Start." },
+  "optModelReverted": {
+    "message": "{1} is not on the list any more, so that mode runs the recommended model.",
+    "description": "{1} is one or two Gemini model names, comma-separated."
+  },
+
+  "optGlossaryHeading": { "message": "Glossary" },
+  "optGlossaryNote": {
+    "message": "Names and terms you want said and spelled a particular way — products, people, jargon. One per line, as <code>source,pronunciation,transcript</code>: the second column is how it should be said, and the optional third is how it should be written in the subtitles. The <a1>user guide</a1> has which mode it applies to, and how to write one.",
+    "description": "The <code> content is a CSV header and must not be translated."
+  },
+  "optGlossaryReplace": { "message": "Replace" },
+  "optGlossaryReset": { "message": "Reset to defaults" },
+  "optGlossaryPickFile": { "message": "Pick a .csv file first." },
+  "optGlossaryNotCsv": { "message": "File must have a .csv extension." },
+  "optGlossaryTooBig": { "message": "That file is too big — the limit is {1} bytes." },
+  "optGlossaryReplaced": { "message": "Replaced with {1} entries. Applies on next Start." },
+  "optGlossaryWasReset": { "message": "Reset to {1} default entries." },
+  "optGlossaryLoadFailed": { "message": "Could not read that file: {1}" },
+  "optGlossaryEmpty": { "message": "No glossary entries." },
+  "optGlossaryColSource": { "message": "Source" },
+  "optGlossaryColPronunciation": { "message": "Pronunciation" },
+  "optGlossaryColTranscript": { "message": "Transcript" },
+
+  "errNoKey": {
+    "message": "No Gemini API key yet. Open Options and paste one from aistudio.google.com/apikey."
+  },
+  "errPreflightNoKey": { "message": "No Gemini API key. Add one in Options." },
+  "errKeyRejected": {
+    "message": "Gemini rejected that API key. Check it on the Options page, or make a new one at aistudio.google.com/apikey."
+  },
+  "errQuota": {
+    "message": "That key has used up what Google allows for now. Wait for the limit to reset and press Start again, or add a payment method to move off the free plan — the free one runs out first."
+  },
+  "errModelGone": {
+    "message": "Google has withdrawn the translation model this version uses, and none of the alternatives worked. Update Interpretab and try again."
+  },
+  "errKeyForbidden": {
+    "message": "That key is not allowed to use the Gemini API. If you restricted the key, check that Gemini is still on its list — or make a new key at aistudio.google.com/apikey."
+  },
+  "errAlreadyRunningOn": {
+    "message": "Interpretab is already running on “{1}”, and it runs on one tab at a time. Press Stop first — the Stop button works from any tab.",
+    "description": "{1} is the title of the tab the run is on."
+  },
+  "errAlreadyRunningElsewhere": {
+    "message": "Interpretab is already running on another tab, and it runs on one tab at a time. Press Stop first — the Stop button works from any tab."
+  },
+  "errNoDirection": { "message": "Turn on Tab audio or Microphone first." },
+  "errNoTab": { "message": "There is no tab to listen to." },
+  "errClickIcon": {
+    "message": "Click the Interpretab toolbar icon on the tab you want to translate, then press Start again. ({1})",
+    "description": "{1} is Chrome's own error text, which is not translated."
+  },
+  "errNoStreamId": { "message": "Chrome did not hand over this tab's audio. Press Start again." },
+  "errUnknownMessage": { "message": "Something went wrong inside Interpretab ({1})." },
+  "errMicRefused": {
+    "message": "Interpretab was not allowed to use the microphone. Open its Options page, allow the microphone once, and try again."
+  },
+
+  "captionsChromePage": {
+    "message": "Chrome's own pages can't take them. Open a website and click the toolbar icon there."
+  },
+  "captionsClickIcon": { "message": "Click the toolbar icon on that page." },
+  "captionsOpenSite": { "message": "Open a website and click the toolbar icon there." },
+
+  "micNoSoundNamed": {
+    "message": "Nothing has been heard on the microphone since you pressed Start. It is listening to “{1}” — if that is not what you are speaking into, pick the right one under Audio input in Options and press Start again.",
+    "description": "{1} is the device label the operating system reports."
+  },
+  "micNoSoundDefault": {
+    "message": "Nothing has been heard on the microphone since you pressed Start. It is listening to your computer's default microphone — if that is not what you are speaking into, pick the right one under Audio input in Options and press Start again."
+  },
+  "micDeviceMissing": {
+    "message": "The microphone chosen in Options is not available ({1}), so your system's default input is being used instead.",
+    "description": "{1} is a DOMException name."
+  },
+  "outputDeviceMissing": {
+    "message": "The audio output chosen in Options is not available ({1}), so your translated voice is coming out of the speakers instead. Pick another one in Options."
+  },
+  "callShimFailed": {
+    "message": "Could not offer the translated microphone to this page ({1}), so the call will not hear it. Reload the Meet tab and press Start again.",
+    "description": "{1} is the reason the injection failed."
+  },
+
+  "closeReasonGiven": {
+    "message": "Gemini closed the connection: {1}",
+    "description": "{1} is the server's own reason, which arrives in English and is not translated."
+  },
+  "closeReasonOpaqueHint": {
+    "message": "Could not reach Gemini, and a browser is never told why. {1}",
+    "description": "{1} is hintKeyAccepted."
+  },
+  "closeReasonOpaque": {
+    "message": "Could not reach Gemini, and a browser is never told why. It is usually the key: missing, refused, or over its limit — which the free plan reaches first."
+  },
+  "closeReasonCode": { "message": "Gemini closed the connection (code {1})." },
+  "closeBeforeReady": { "message": "The session was closed before it was ready." },
+  "hintKeyAccepted": {
+    "message": "Your key worked a moment ago, so this is Gemini or your network rather than the key."
+  },
+  "loopGaveUp": {
+    "message": "{1} Interpretab stopped trying after {2} attempts in a row. Check your key on the Options page, and how much you have left in Google AI Studio — the free plan does not allow much. Press Start to try again.",
+    "description": "{1} is whichever failure message came last; {2} is a number of attempts."
+  },
+  "loopDropping": { "message": "The connection to Gemini keeps dropping." },
+
+  "glossaryBadLine": { "message": "Line {1} should be: the word, how to say it, and — if you want — how to write it." },
+  "glossaryMissingField": { "message": "Line {1} is missing the word or how to say it." },
+  "glossaryTooMany": { "message": "Too many entries (max {1})." }
+}

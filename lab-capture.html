@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>HACHI 即時翻譯</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f4f4;
+      --surface: #ffffff;
+      --line: #cdd2db;
+      --text: #454545;
+      --muted: #55606e;
+      --primary: #586b86;
+      --primary-hover: #4d5f79;
+      --hover: #e6eaf0;
+      --focus-ring: #4d5f79;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #252c34;
+        --surface: #2e3742;
+        --line: #4b5766;
+        --text: #e6ebf1;
+        --muted: #b9c2cd;
+        --primary: #53677e;
+        --primary-hover: #627991;
+        --hover: #424f5f;
+        --focus-ring: #9fb4cc;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; overflow: auto; }
+    body {
+      margin: 0;
+      padding: calc(24px + env(safe-area-inset-top, 0px)) 20px calc(24px + env(safe-area-inset-bottom, 0px));
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      font: 0.9375rem/1.65 -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Hiragino Sans", "Noto Sans TC", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+    main {
+      width: min(100%, 380px);
+      padding: 24px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.125rem; font-weight: 600; }
+    p { margin: 0 0 18px; color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      flex: 1 1 120px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    button:hover:not(:disabled) { background: var(--hover); }
+    button#choose {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    button#choose:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>啟用 HACHI 即時翻譯</h1>
+    <p id="capture-status" role="status" aria-live="polite">請選擇 LAB 分頁，勾選分享分頁音訊。</p>
+    <div class="actions">
+      <button id="choose" type="button">選擇 LAB 分頁</button>
+      <button id="cancel" type="button">取消</button>
+    </div>
+  </main>
+  <script src="lab-capture.js"></script>
+</body>
+</html>

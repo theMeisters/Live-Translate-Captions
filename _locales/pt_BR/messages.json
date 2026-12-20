@@ -1,0 +1,394 @@
+{
+  "extName": { "message": "Interpretab" },
+  "extDescription": {
+    "message": "Ouça qualquer aba no seu idioma, falada e legendada em tempo real."
+  },
+
+  "panelTitle": { "message": "Interpretab" },
+  "statusIdle": { "message": "Parado" },
+  "statusConnecting": { "message": "Conectando…" },
+  "statusConnected": { "message": "Conectado" },
+  "statusReconnecting": { "message": "Reconectando…" },
+  "statusStopped": { "message": "Interrompido" },
+  "statusError": { "message": "Erro" },
+
+  "panelStepKey": {
+    "message": "O Interpretab precisa da <b>sua própria chave do Gemini</b> para traduzir. Pegue uma de graça em <a1>Google AI Studio</a1> e cole nas <a2>Opções</a2>."
+  },
+  "panelStepDirection": {
+    "message": "Ainda não há nada ligado. Ligue o <b>Áudio da aba</b>, o <b>Microfone</b>, ou os dois."
+  },
+  "panelStepMic": {
+    "message": "O Chrome precisa deixar o Interpretab usar seu microfone. Isso se permite uma vez só, nas <a1>Opções</a1>."
+  },
+  "panelRunningOn": {
+    "message": "O Interpretab está rodando em “{1}”, e ele roda em uma aba por vez. Os controles estão naquela aba — o Stop funciona daqui."
+  },
+  "panelRunningElsewhere": {
+    "message": "O Interpretab está rodando em outra aba, e ele roda em uma aba por vez. Os controles estão naquela aba — o Stop funciona daqui."
+  },
+
+  "panelTabDirection": { "message": "<b>Áudio da aba</b> — esta aba, no seu idioma" },
+  "panelInto": { "message": "para" },
+  "panelTabTargetTitle": { "message": "Idioma em que você quer ouvir" },
+  "panelSourceDetected": { "message": "— o idioma original é detectado sozinho" },
+  "panelDuckLevel": { "message": "Volume que o áudio original mantém" },
+  "panelPageSubtitles": { "message": "Legendas na página" },
+
+  "panelMicDirection": { "message": "<b>Microfone</b> — o que se fala na sala, traduzido em voz alta" },
+  "panelMicModeTitle": { "message": "Como seu microfone é traduzido" },
+  "panelMicModeSimul": { "message": "Simultaneous — você, enquanto fala" },
+  "panelMicModeConversation": { "message": "Two-way conversation — conversa em dois idiomas" },
+  "panelMicSourceTitle": { "message": "O idioma que você fala" },
+  "panelMicNoteMuted": {
+    "message": "A voz traduzida está <b>sem som</b>. Aperte o botão de reativar para ouvi-la nas caixas de som."
+  },
+  "panelMicNoteConversation": {
+    "message": "Para duas pessoas dividindo um microfone: ele ouve um dos seus dois idiomas e fala o outro, em voz alta pelas <b>suas caixas de som</b>, que é justamente a ideia deste modo. Deixe o microfone longe das caixas, senão ele ouve a si mesmo."
+  },
+  "panelPrepPhones": { "message": "Ligue fones de ouvido antes de qualquer coisa. Esta metade começa a traduzir enquanto você ainda está falando, então não tem como desligar seu microfone enquanto ela fala — na caixa de som ela escuta a própria voz e começa a traduzir isso também." },
+  "panelPrepTheirs": { "message": "Ligue <b>Áudio da aba</b> e deixe no <b>seu</b> idioma. Essa é a metade que traduz o que o outro lado fala." },
+  "panelPrepYours": { "message": "Ligue <b>Microfone</b> e deixe no idioma <b>deles</b>. Essa é esta metade, o segundo dos dois cartões acima." },
+
+  "panelMicToCall": { "message": "Enviar a tradução para esta chamada do Meet" },
+  "panelMicToCallNote": { "message": "Enquanto isto está ligado, essa voz vai para a chamada em vez de sair deste computador, e as legendas dela ficam desligadas." },
+  "panelStepLinksLead": { "message": "Para usar, veja: " },
+  "panelStepLinksPrep": { "message": "<a1>O que fazer antes da chamada</a1>" },
+  "panelStepLinksAnd": { "message": " e " },
+  "panelStepLinksMeet": { "message": "<a1>O que fazer no Meet</a1>" },
+
+  "panelMeetJoin": { "message": "Entre na reunião nesta aba." },
+  "panelMeetStart": { "message": "Aperte <b>Start</b>. O microfone traduzido só é entregue ao Meet quando a execução começa, então antes disso não tem nada de novo na lista dele." },
+  "panelMeetPick": { "message": "No Meet, abra <b>Configurações → Áudio</b> e escolha <b>Interpretab (translated)</b> como microfone. Já que está lá, desligue o <b>Studio Sound</b>. Com fones Bluetooth, confira que o Meet também está tocando por eles." },
+  "panelMeetTalk": { "message": "Fale. Do outro lado a tradução chega uns três segundos depois, com a sua própria voz misturada baixinho por baixo, então a chamada ouve você além do intérprete." },
+  "panelMeetNext": { "message": "Próximo" },
+  "panelClose": { "message": "Fechar" },
+
+  "panelStart": { "message": "Start" },
+  "panelStop": { "message": "Stop" },
+  "panelOptions": { "message": "Opções" },
+
+  "panelCostNote": {
+    "message": "Os dois ao mesmo tempo são duas traduções ao mesmo tempo, então o Google cobra cerca do dobro."
+  },
+  "panelUsagePaid": {
+    "message": "<b>{1}</b> até agora, <b>{2}</b> de uso do Gemini nesta execução — uma estimativa, não a sua fatura real."
+  },
+  "panelUsageFree": {
+    "message": "<b>{1}</b> até agora, <b>{2}</b> de uso total. No plano gratuito nada disso é cobrado."
+  },
+  "panelUsageTip": {
+    "message": "Começou há {1}. Desde então enviou {2} de áudio ao Google e recebeu {3} de volta, e os dois são cobrados."
+  },
+  "panelUsageTipPaid": {
+    "message": "O valor usa os preços publicados pelo Google como estavam em agosto de 2026, e não algo lido da sua conta — e preços mudam."
+  },
+  "panelUsageTipFree": {
+    "message": "Sua chave está em Free na página de Opções, e no plano gratuito o Google não cobra nada, então não há custo a mostrar. Se a conta do Google da chave tiver uma forma de pagamento, mude o plano para Paid lá e esta linha vai estimar o custo da execução."
+  },
+  "durationSeconds": { "message": "{1} s" },
+  "durationMinutes": { "message": "{1} min" },
+
+  "panelMuteMic": { "message": "Silenciar o microfone" },
+  "panelUnmuteMic": { "message": "Reativar o microfone" },
+  "panelMuteSound": { "message": "Silenciar a voz traduzida" },
+  "panelUnmuteSound": { "message": "Reativar a voz traduzida" },
+  "panelMuteOffElsewhere": { "message": "A execução está em outra aba." },
+  "panelMuteOffMic": { "message": "O microfone está desligado." },
+  "panelMuteOffSound": { "message": "Nada foi ligado ainda." },
+
+  "panelLangPopular": { "message": "Populares" },
+  "panelLangAll": { "message": "Todos os idiomas" },
+  "panelDirTab": { "message": "aba" },
+  "panelDirMic": { "message": "microfone" },
+  "panelHeard": { "message": "ouvido ({1})" },
+  "panelTranslated": { "message": "tradução ({1})" },
+  "panelCaptionsUnavailable": {
+    "message": "Não dá para mostrar legendas nesta página."
+  },
+  "panelCaptionsStopped": { "message": "As legendas pararam de chegar a esta página." },
+
+  "updateRequiredTitle": {
+    "message": "Esta versão do Interpretab não consegue mais traduzir. Atualize para continuar."
+  },
+  "updateRequiredSteps": {
+    "message": "O Chrome costuma atualizar as extensões sozinho em algumas horas. Para fazer agora: abra <code>chrome://extensions</code>, ative o <b>Modo do desenvolvedor</b> e clique em <b>Atualizar</b>."
+  },
+  "updateRequiredMore": { "message": "O que aconteceu?" },
+  "updateRequiredShort": {
+    "message": "O Interpretab precisa ser atualizado antes de voltar a traduzir."
+  },
+
+  "optTitle": { "message": "Interpretab — Opções" },
+  "optHeading": { "message": "Opções do Interpretab" },
+
+  "optStartHeading": { "message": "Comece em 5 minutos" },
+  "optStartStep1": {
+    "message": "Quem traduz é o Gemini, do Google, e o Gemini precisa de uma chave de API sua. Consegui-la é gratuito: abra o <a1>Google AI Studio</a1> e entre com uma conta Google."
+  },
+  "optStartStep2": {
+    "message": "A página lista as chaves que você tem, que numa conta nova é nenhuma. Clique em <b>Criar chave de API</b>."
+  },
+  "optStartStep3": {
+    "message": "Uma chave precisa de um nome e de um projeto do Google Cloud ao qual pertencer. Digite <b>Interpretab</b> como nome. Logo abaixo, uma conta que nunca usou a API não tem nada para escolher: <b>No Cloud Projects Available</b>."
+  },
+  "optStartStep4": {
+    "message": "Abra essa lista e escolha <b>Criar projeto</b>. O nome que já vem preenchido está no seu idioma, e o campo só aceita letras latinas — apague, digite <b>Interpretab</b> e clique em <b>Criar projeto</b>."
+  },
+  "optStartStep5": {
+    "message": "A caixa da chave volta com o projeto novo. Clique em <b>Criar chave</b> e a chave aparece — clique em <b>Copiar chave</b>. Ela fica na página API keys, então dá para voltar e pegá-la depois."
+  },
+  "optStartStep6": {
+    "message": "A página de <b>Opções</b> da extensão abre sozinha na primeira vez, e o botão <b>Opções</b> do painel lateral abre de novo. Cole a chave em <b>Chave de API do Gemini</b>. Ela fica guardada neste navegador e não vai para ninguém além do Google."
+  },
+  "optStartStep7": {
+    "message": "Abra a página que quer traduzir — um vídeo com fala no <a1>youtube.com</a1> é o teste mais fácil para começar. Uma extensão recém-instalada ainda não tem ícone na barra de ferramentas: clique no <b>botão de peça de quebra-cabeça</b> do Chrome, ache <b>Interpretab</b> na lista e clique no alfinete ao lado."
+  },
+  "optStartStep8": {
+    "message": "Agora o ícone está na barra de ferramentas. <b>Clique nele estando na aba que quer traduzir.</b> Esse clique é como você dá permissão para ouvir a aba — sem ele, aparece um erro."
+  },
+  "optStartStep9": {
+    "message": "Escolha o seu idioma no painel lateral e aperte <b>Start</b>. Dê play no vídeo: a voz volta nesse idioma. Se você não ouvir tradução nenhuma, escolha um idioma diferente do que o vídeo já fala."
+  },
+  "optStartCreateApiKey": { "message": "Criar chave de API" },
+  "optStartCreateKey": { "message": "Criar chave" },
+  "optStartCreateProject": { "message": "Criar projeto" },
+  "optStartCopyKey": { "message": "Copiar chave" },
+
+  "optSetupHeading": { "message": "Antes de começar" },
+  "optRestHeading": { "message": "Todo o resto" },
+  "optRestNote": {
+    "message": "Tudo isto já está num valor que funciona. Volte para mudar algum se ele não servir para você."
+  },
+  "optMicTranslationHeading": {
+    "message": "Tradução do microfone"
+  },
+  "optMicTranslationNote": {
+    "message": "Ajustes da direção <b>Microfone</b>. Uma mudança vale a partir da próxima vez que você apertar Start."
+  },
+
+  "optKeyHeading": { "message": "Chave de API do Gemini" },
+  "optKeyNote": {
+    "message": "O Interpretab não tem servidor próprio: seu áudio vai direto deste navegador para o Google, com a sua própria chave — pegue uma de graça em <a1>Google AI Studio</a1>. O <a2>guia do usuário</a2> explica como cuidar da chave e a diferença entre o plano gratuito e o pago."
+  },
+  "optKeyPlaceholder": { "message": "Cole a sua chave aqui" },
+  "optShow": { "message": "Mostrar" },
+  "optHide": { "message": "Ocultar" },
+  "optKeyNone": { "message": "Ainda não há chave. O Interpretab não consegue começar sem uma." },
+  "optKeyStray": {
+    "message": "Salvo, mas isso não parece uma chave. Será que colou outra coisa?"
+  },
+  "optKeyShort": { "message": "Salvo, mas parece curto demais — falta parte da chave?" },
+  "optKeySaved": { "message": "Chave salva neste navegador." },
+
+  "optPlanHeading": { "message": "Plano da API do Gemini" },
+  "optPlanNote": {
+    "message": "O Google não conta ao Interpretab se a sua chave é gratuita ou paga, então diga aqui. Em <b>Free</b>, o painel lateral mostra há quanto tempo você está traduzindo; em <b>Paid</b>, ele também estima quanto isso custou."
+  },
+  "optPlanFree": { "message": "Free — o Google não cobra nada por esta chave" },
+  "optPlanPaid": { "message": "Paid — pagamento por uso, cobrado da sua conta" },
+
+  "optVoiceHeading": { "message": "Voz" },
+  "optVoiceNote": {
+    "message": "A voz em que a tradução é falada. Ela não muda enquanto uma tradução está rodando, então a nova vale a partir do próximo Start."
+  },
+  "optVoiceOption": { "message": "{1} — {2}" },
+  "voiceBright": { "message": "Brilhante" },
+  "voiceUpbeat": { "message": "Animada" },
+  "voiceInformative": { "message": "Informativa" },
+  "voiceFirm": { "message": "Firme" },
+  "voiceExcitable": { "message": "Empolgada" },
+  "voiceYouthful": { "message": "Jovem" },
+  "voiceBreezy": { "message": "Leve" },
+  "voiceEasygoing": { "message": "Tranquila" },
+  "voiceBreathy": { "message": "Sussurrada" },
+  "voiceClear": { "message": "Clara" },
+  "voiceSmooth": { "message": "Macia" },
+  "voiceGravelly": { "message": "Rascante" },
+  "voiceSoft": { "message": "Delicada" },
+  "voiceEven": { "message": "Uniforme" },
+  "voiceMature": { "message": "Madura" },
+  "voiceForward": { "message": "Direta" },
+  "voiceFriendly": { "message": "Simpática" },
+  "voiceCasual": { "message": "Descontraída" },
+  "voiceGentle": { "message": "Gentil" },
+  "voiceLively": { "message": "Vivaz" },
+  "voiceKnowledgeable": { "message": "Erudita" },
+  "voiceWarm": { "message": "Calorosa" },
+
+  "optSizeHeading": { "message": "Tamanho das legendas" },
+  "optSizeNote": {
+    "message": "O tamanho das legendas na página."
+  },
+  "optSizePx": { "message": "{1} px" },
+  "optSizePreview": { "message": "A rápida raposa marrom — 素早い茶色の狐" },
+
+  "optMicHeading": { "message": "Acesso ao microfone" },
+  "optMicNote": {
+    "message": "Só é preciso se você quiser a própria voz traduzida, e só na primeira vez. O Chrome não mostra a janela de permissão por cima do painel lateral, então o botão fica aqui — e o que você permitir aqui vale para o Interpretab inteiro."
+  },
+  "optMicGrant": { "message": "Permitir o microfone" },
+  "optMicGranted": { "message": "Permitido." },
+  "optMicNotGranted": { "message": "Ainda não permitido." },
+  "optMicBlocked": {
+    "message": "O Chrome está bloqueando o microfone. Abra as configurações de microfone do Chrome, tire o Interpretab da lista de bloqueados e volte aqui."
+  },
+  "optMicDenied": { "message": "O Chrome não permitiu o microfone ({1})." },
+
+  "optInputHeading": { "message": "Entrada de áudio" },
+  "optInputNote": {
+    "message": "Qual microfone o <b>Microfone</b> escuta. No padrão do sistema, quem escolhe é o seu computador — e às vezes ele escolhe um em que você nunca fala, como um monitor ou um fone que você desconectou. Quando isso acontece, nada parece errado: o painel fica verde, você fala, e nada é traduzido. Escolha aqui o microfone certo se acontecer. Vale a partir do próximo Start."
+  },
+  "optInputSystem": {
+    "message": "Padrão do sistema — o microfone que o seu computador estiver usando"
+  },
+  "optInputAnonymous": { "message": "Microfone {1}…" },
+  "optInputNone": { "message": "Nenhum microfone visível." },
+  "optInputMissing": {
+    "message": "Esse microfone não está conectado, então o padrão do sistema será usado."
+  },
+  "optInputSaved": { "message": "Salvo. Vale a partir do próximo Start." },
+  "optInputCleared": { "message": "Salvo. O microfone padrão do sistema será usado." },
+
+  "optOutputHeading": { "message": "Saída de áudio" },
+  "optOutputNote": {
+    "message": "Por onde sai a voz do <b>Microfone</b>. A do áudio da aba sai sempre pelas caixas de som de sempre, porque é essa que você está ouvindo. Vale a partir do próximo Start."
+  },
+  "optOutputSystem": { "message": "Padrão do sistema — as caixas de som que você usa" },
+  "optOutputAnonymous": { "message": "Saída {1}…" },
+  "optOutputNone": { "message": "Nenhum dispositivo de saída visível." },
+  "optOutputMissing": {
+    "message": "Esse dispositivo não está conectado, então as caixas de som serão usadas no lugar."
+  },
+  "optOutputSaved": {
+    "message": "Salvo. Vale a partir do próximo Start — e o aplicativo que deve ouvir essa voz também precisa estar configurado para escutar esse dispositivo."
+  },
+  "optOutputCleared": {
+    "message": "Salvo. A voz traduzida vai sair pelas caixas de som."
+  },
+
+  "optDeviceListFailed": {
+    "message": "Não deu para ver seus dispositivos de áudio ({1})."
+  },
+  "optDeviceNamesHidden": {
+    "message": "Permita o microfone acima para ver os nomes dos dispositivos."
+  },
+  "optDeviceSavedMissing": { "message": "Dispositivo salvo — não conectado no momento" },
+
+  "optConfigHeading": { "message": "Atualizações de modelos" },
+  "optConfigLabel": { "message": "Verificar novos nomes de modelos e preços" },
+  "optConfigNote": {
+    "message": "O Google encerra modelos do Gemini Live avisando com poucas semanas de antecedência, menos do que leva uma revisão na Chrome Web Store. Por isso o Interpretab lê algumas vezes por dia um pequeno <a1>arquivo de configuração</a1> no próprio site: nomes de modelos, quanto custam e se esta versão ainda funciona. Nada vai junto na requisição: nem a chave, nem o uso, nada sobre você. Desligue e o Interpretab não fala com ninguém além do Google, mantendo a lista de modelos com que foi publicado, mesmo que isso signifique não receber o aviso de atualizar."
+  },
+
+  "optModelHeading": { "message": "Qual modelo usar" },
+  "optModelNote": { "message": "Toda sessão começa no modelo com que o Interpretab foi testado. O Google publica o próximo meses antes de desligar o antigo, e aqui dá para pegá-lo antes: nenhuma tradução passou por ele aqui ainda, então pode ser pior, ou se recusar a conectar. Por modo, porque os dois modos rodam modelos diferentes. Vale a partir do próximo Start." },
+  "optModelSimul": { "message": "Áudio da aba e o modo simultâneo do microfone" },
+  "optModelConversation": { "message": "Conversa em dois idiomas" },
+  "optModelAuto": { "message": "Recomendado — {1}" },
+  "optModelNew": { "message": "{1} — novo" },
+  "optModelRetiring": { "message": "{1} — até {2}" },
+  "optModelSaved": { "message": "Salvo. Vale a partir do próximo Start." },
+  "optModelReverted": { "message": "{1} não está mais na lista, então esse modo usa o modelo recomendado." },
+
+  "optGlossaryHeading": { "message": "Glossário" },
+  "optGlossaryNote": {
+    "message": "Nomes e termos que você quer ver ditos e escritos de um jeito específico — produtos, pessoas, jargão. Um por linha, no formato <code>source,pronunciation,transcript</code>: a segunda coluna é como deve ser dito, e a terceira, opcional, é como deve aparecer nas legendas. Em qual modo ele vale e como escrever um está no <a1>guia do usuário</a1>."
+  },
+  "optGlossaryReplace": { "message": "Substituir" },
+  "optGlossaryReset": { "message": "Voltar ao padrão" },
+  "optGlossaryPickFile": { "message": "Escolha antes um arquivo .csv." },
+  "optGlossaryNotCsv": { "message": "O arquivo precisa ter a extensão .csv." },
+  "optGlossaryTooBig": { "message": "Esse arquivo é grande demais — o limite é {1} bytes." },
+  "optGlossaryReplaced": {
+    "message": "Substituído por {1} entradas. Vale a partir do próximo Start."
+  },
+  "optGlossaryWasReset": { "message": "Restaurado para {1} entradas padrão." },
+  "optGlossaryLoadFailed": { "message": "Não deu para ler esse arquivo: {1}" },
+  "optGlossaryEmpty": { "message": "Nenhuma entrada no glossário." },
+  "optGlossaryColSource": { "message": "Origem" },
+  "optGlossaryColPronunciation": { "message": "Pronúncia" },
+  "optGlossaryColTranscript": { "message": "Transcrição" },
+
+  "errNoKey": {
+    "message": "Ainda não há chave de API do Gemini. Abra as Opções e cole uma de aistudio.google.com/apikey."
+  },
+  "errPreflightNoKey": {
+    "message": "Sem chave de API do Gemini. Adicione uma nas Opções."
+  },
+  "errKeyRejected": {
+    "message": "O Gemini rejeitou essa chave de API. Confira na página de Opções, ou crie uma nova em aistudio.google.com/apikey."
+  },
+  "errQuota": {
+    "message": "Essa chave já usou o que o Google permite por enquanto. Espere o limite voltar e aperte Start de novo, ou adicione uma forma de pagamento para sair do plano gratuito — é o gratuito que acaba primeiro."
+  },
+  "errModelGone": {
+    "message": "O Google encerrou o modelo de tradução que esta versão usa, e nenhuma alternativa funcionou. Atualize o Interpretab e tente de novo."
+  },
+  "errKeyForbidden": {
+    "message": "Essa chave não pode usar a API do Gemini. Se você restringiu a chave, confira se o Gemini ainda está na lista dela — ou crie uma nova em aistudio.google.com/apikey."
+  },
+  "errAlreadyRunningOn": {
+    "message": "O Interpretab já está rodando em “{1}”, e ele roda em uma aba por vez. Aperte Stop primeiro — o botão Stop funciona de qualquer aba."
+  },
+  "errAlreadyRunningElsewhere": {
+    "message": "O Interpretab já está rodando em outra aba, e ele roda em uma aba por vez. Aperte Stop primeiro — o botão Stop funciona de qualquer aba."
+  },
+  "errNoDirection": { "message": "Ligue antes o Áudio da aba ou o Microfone." },
+  "errNoTab": { "message": "Não há aba para escutar." },
+  "errClickIcon": {
+    "message": "Clique no ícone do Interpretab na barra de ferramentas, na aba que você quer traduzir, e aperte Start de novo. ({1})"
+  },
+  "errNoStreamId": { "message": "O Chrome não entregou o áudio desta aba. Aperte Start de novo." },
+  "errUnknownMessage": { "message": "Deu algo errado dentro do Interpretab ({1})." },
+  "errMicRefused": {
+    "message": "O Interpretab não conseguiu permissão para usar o microfone. Abra a página de Opções, permita o microfone uma vez e tente de novo."
+  },
+
+  "captionsChromePage": {
+    "message": "As páginas do próprio Chrome não aceitam legendas. Abra um site e clique no ícone da barra de ferramentas por lá."
+  },
+  "captionsClickIcon": {
+    "message": "Clique no ícone da barra de ferramentas naquela página."
+  },
+  "captionsOpenSite": {
+    "message": "Abra um site e clique no ícone da barra de ferramentas por lá."
+  },
+
+  "micNoSoundNamed": {
+    "message": "Nada chegou ao microfone desde que você apertou Start. Ele está escutando “{1}” — se não é nele que você fala, escolha o certo em Entrada de áudio, nas Opções, e aperte Start de novo."
+  },
+  "micNoSoundDefault": {
+    "message": "Nada chegou ao microfone desde que você apertou Start. Ele está escutando o microfone padrão do seu computador — se não é nele que você fala, escolha o certo em Entrada de áudio, nas Opções, e aperte Start de novo."
+  },
+  "micDeviceMissing": {
+    "message": "O microfone escolhido nas Opções não está disponível ({1}), então a entrada padrão do sistema está sendo usada no lugar."
+  },
+  "outputDeviceMissing": {
+    "message": "A saída de áudio escolhida nas Opções não está disponível ({1}), então a sua voz traduzida está saindo pelas caixas de som. Escolha outra nas Opções."
+  },
+  "callShimFailed": { "message": "Não foi possível oferecer o microfone traduzido a esta página ({1}), então a chamada não vai ouvi-lo. Recarregue a aba do Meet e aperte Start de novo." },
+
+  "closeReasonGiven": { "message": "O Gemini fechou a conexão: {1}" },
+  "closeReasonOpaqueHint": {
+    "message": "Não deu para chegar ao Gemini, e a um navegador nunca dizem por quê. {1}"
+  },
+  "closeReasonOpaque": {
+    "message": "Não deu para chegar ao Gemini, e a um navegador nunca dizem por quê. Costuma ser a chave: faltando, recusada, ou além do limite — e o plano gratuito chega lá primeiro."
+  },
+  "closeReasonCode": { "message": "O Gemini fechou a conexão (código {1})." },
+  "closeBeforeReady": { "message": "A sessão foi fechada antes de ficar pronta." },
+  "hintKeyAccepted": {
+    "message": "Sua chave funcionava há pouco, então isto é o Gemini ou a sua rede, e não a chave."
+  },
+  "loopGaveUp": {
+    "message": "{1} O Interpretab parou de tentar depois de {2} tentativas seguidas. Confira sua chave na página de Opções e quanto ainda resta no Google AI Studio — o plano gratuito não dá muito. Aperte Start para tentar de novo."
+  },
+  "loopDropping": { "message": "A conexão com o Gemini vive caindo." },
+
+  "glossaryBadLine": {
+    "message": "A linha {1} deveria ser: a palavra, como falar e — se quiser — como escrever."
+  },
+  "glossaryMissingField": { "message": "Falta a palavra ou como falá-la na linha {1}." },
+  "glossaryTooMany": { "message": "Entradas demais (máximo {1})." }
+}

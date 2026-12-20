@@ -1,0 +1,130 @@
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+}
+
+.history-link {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.history-replay {
+  flex: 0 0 auto;
+  min-height: 28px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  font-size: 0.75rem;
+}
+
+.history-list.is-reviewing {
+  padding-top: 0;
+}
+
+.review-back,
+.review-more {
+  margin: 0 0 8px;
+  min-height: 32px;
+  font-size: 0.8125rem;
+  padding: 6px 10px;
+}
+
+.review-more {
+  width: 100%;
+}
+
+.review-back {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: block;
+  margin: 0 calc(max(0px, var(--list-edge, 12px) - var(--scroll-gutter, 0px)) * -1) 8px calc(var(--list-edge, 12px) * -1);
+  width: auto;
+  padding: 8px var(--list-edge, 12px);
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--surface);
+}
+
+.review-heading {
+  padding: 4px 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.review-note {
+  margin: 0 0 8px;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.review-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--tile);
+}
+
+.review-line:last-child {
+  margin-bottom: 0;
+}
+
+.review-time {
+  flex: 0 0 68px;
+  min-height: 28px;
+  padding: 4px 5px;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.review-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.review-text small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin-bottom: 3px;
+}
+
+.review-original { color: var(--muted); }
+
+.review-translation {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+}
+
+.review-missing {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+#error {
+  flex: 0 0 auto;
+  max-height: 95px;
+  overflow-y: auto;
+}

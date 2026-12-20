@@ -1,0 +1,12 @@
+Live Translate Captions
+Copyright 2026
+
+This product includes modified software from Interpretab:
+https://github.com/kazunori279/interpretab
+Copyright 2025 Google LLC
+Licensed under the Apache License, Version 2.0.
+
+Modifications include a toolbar popup, captions-only defaults, responsive
+YouTube-style positioning, bilingual subtitle rendering, and per-video local
+transcript history. This fork also adds HACHI Archive controls,
+media tracking, per-video replay and theme-aware captions.

@@ -1,0 +1,104 @@
+/* Align popup layout with semantic tokens from popup.css across light/dark modes. */
+:root {
+  --host-rg: 0px;
+  --body-scroll-gutter: 0px;
+  --drawer-edge: 16px;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  width: auto;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--text);
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.22s ease;
+}
+
+body:hover,
+body.is-scrolling {
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+body::-webkit-scrollbar {
+  width: 8px;
+}
+
+body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background-clip: padding-box;
+}
+
+body:hover::-webkit-scrollbar-thumb,
+body.is-scrolling::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+}
+
+body::-webkit-scrollbar-button {
+  display: none;
+  height: 0;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 650px;
+  margin: 0;
+  padding: var(--drawer-edge) max(4px, calc(var(--drawer-edge) - var(--host-rg, 0px) - var(--body-scroll-gutter, 0px))) var(--drawer-edge) var(--drawer-edge);
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: var(--bg);
+}
+
+.app-header {
+  margin-bottom: 14px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+:root[data-drawer="1"] .app-header {
+  padding-right: 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+}
+
+.history-list {
+  display: block;
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 92px;
+  max-height: none;
+  overflow-y: auto;
+  border-radius: 12px;
+}
+
+.history-section {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.history-empty {
+  min-height: 90px;
+  height: auto;
+}
