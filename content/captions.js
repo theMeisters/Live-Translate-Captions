@@ -29,15 +29,34 @@
     #window-actions{display:flex;align-items:center;gap:4px;opacity:0;pointer-events:none;transition:opacity .18s ease}
     #box:hover #window-actions,#box:focus-within #window-actions,#box.dragging #window-actions,#box.minimized #window-actions{opacity:1;pointer-events:auto}
     @media (any-hover:none){#window-actions{opacity:1;pointer-events:auto}}
-    .window-button{width:24px;height:24px;display:grid;place-items:center;flex:0 0 24px;border:0;border-radius:50%;padding:0;background:transparent;color:rgba(232,234,237,.84);font:16px/1 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer}
-    .window-button:hover{background:rgba(255,255,255,.14);color:#ffffff}
+    #box{
+      --control-fg:#d3d8e6;--control-text:#f8f8fa;--control-hover:#595b65;--control-border:#f8f8fa44;
+      --control-rim:inset 0 1px 0 #ffffff29,inset 0 0 0 1px #e4ebf621,0 4px 16px #080c1447;
+      --control-press:inset 0 1px 3px #080c1457,inset 0 0 0 1px #e4ebf624;
+    }
+    #box:is(.archive-light,.archive-dark){
+      --control-fg:var(--muted,#556478);--control-text:var(--text,#30333e);
+      --control-hover:var(--surface-hover,#e9edf3);--control-border:var(--border-hover,#30333e44);
+      --control-rim:var(--glass-rim-hover,inset 0 1px 0 #ffffff55);
+      --control-press:var(--glass-press,inset 0 1px 3px #30333e33);
+    }
+    .window-button{
+      width:26px;height:26px;display:grid;place-items:center;flex:0 0 26px;padding:0;
+      border:1px solid transparent;border-radius:9px;background:transparent;color:var(--control-fg);cursor:pointer;
+      transition:background-color .16s,color .16s,border-color .16s,box-shadow .16s,transform .14s;
+      transition-timing-function:cubic-bezier(.22,1,.36,1);
+    }
+    .window-button svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;fill:none;pointer-events:none}
+    @media (hover:hover){
+      .window-button:hover{background:var(--control-hover);border-color:var(--control-border);color:var(--control-text);box-shadow:var(--control-rim)}
+    }
+    .window-button:active{transform:scale(.94);box-shadow:var(--control-press)}
     .window-button:focus-visible,#current:focus-visible{outline:2px solid #9fb4cc;outline-offset:2px}
-    #stop:hover{background:rgba(239,179,155,.22);color:#efb39b}
     #box.minimized{border:0;border-radius:50%;background:#191f28;box-shadow:0 2px 10px rgba(0,0,0,.45)}
     #box.minimized #handle{width:30px;height:30px;flex:0 0 30px;justify-content:center;padding:0;border:0;border-radius:50%;cursor:pointer}
     #box.minimized #handle-left,#box.minimized #window-actions{width:30px;height:30px;justify-content:center;gap:0}
     #box.minimized #stop,#box.minimized #current{display:none}
-    #box.minimized #minimize{width:30px;height:30px;flex:0 0 30px;color:#e6ebf1;font-size:21px}
+    #box.minimized #minimize{width:30px;height:30px;flex:0 0 30px;border-radius:50%}
     .grip{position:absolute;width:16px;height:16px;touch-action:none;z-index:2;border:2px solid transparent}
     .grip:hover{border-color:#9fb4cc}
     #nw{top:0;left:0;cursor:nwse-resize}#ne{top:0;right:0;cursor:nesw-resize}
@@ -50,7 +69,7 @@
     #box.transparent:not(.dragging) #current{display:none}
     #box.transparent:not(.dragging) #list{scrollbar-width:none}
     #box.transparent:not(.dragging) #list::-webkit-scrollbar{display:none}
-    #box.transparent .window-button{color:#e6ebf1;text-shadow:0 1px 3px #000}
+    #box.transparent:not(.archive-light,.archive-dark) .window-button:not(:hover) svg{filter:drop-shadow(0 1px 2px #000)}
     #current{display:none;align-items:center;gap:4px;min-height:22px;border:0;border-radius:999px;padding:2px 9px;background:#53677e;color:#ffffff;font:600 12px/1.3 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif;cursor:pointer}
     #current:hover{background:#627991}
     #current.visible{display:flex}
@@ -64,8 +83,7 @@
     .pair.draft .translated{color:#fff}
     #empty{height:100%;display:grid;place-items:center;text-align:center;color:#b9c2cd;font-size:13px;text-shadow:none}
     #box.archive-light{background:rgba(231,236,243,.9)!important;border-color:#ccd4df!important;box-shadow:none;color:#2f3e52;text-shadow:none}
-    #box.archive-light .translated,#box.archive-light .window-button,#box.archive-light.minimized #minimize{color:#2f3e52!important;text-shadow:none}
-    #box.archive-light .window-button:hover{background:rgba(47,62,82,.1)}
+    #box.archive-light .translated{color:#2f3e52!important;text-shadow:none}
     #box.archive-light .window-button:focus-visible,#box.archive-light #current:focus-visible{outline-color:#4d5f79}
     #box.archive-light .original,#box.archive-light #empty{color:#4b5c70}
     #box.archive-light #handle{border-color:#cdd5e0;color:#4b5c70}
@@ -77,7 +95,7 @@
       #box.archive-light{background:#e7ecf3!important}
     }
     @media (prefers-reduced-motion:reduce){
-      #window-actions,.pair{transition:none}
+      #window-actions,.pair,.window-button{transition:none}
     }
   `;
 
@@ -94,13 +112,24 @@
   const windowActions = document.createElement("span");
   windowActions.id = "window-actions";
 
+  function controlIcon(button, d) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS(svg.namespaceURI, "path");
+    path.setAttribute("d", d);
+    svg.append(path);
+    button.append(svg);
+    return path;
+  }
+
   const stopButton = document.createElement("button");
   stopButton.id = "stop";
   stopButton.className = "window-button";
   stopButton.type = "button";
   stopButton.title = "停止翻譯";
   stopButton.setAttribute("aria-label", "停止翻譯");
-  stopButton.textContent = "×";
+  controlIcon(stopButton, "M6 6l12 12M18 6L6 18");
 
   const minimizeButton = document.createElement("button");
   minimizeButton.id = "minimize";
@@ -108,7 +137,7 @@
   minimizeButton.type = "button";
   minimizeButton.title = "最小化字幕";
   minimizeButton.setAttribute("aria-label", "最小化字幕");
-  minimizeButton.textContent = "−";
+  const minimizeIcon = controlIcon(minimizeButton, "M5 12h14");
 
   windowActions.append(stopButton, minimizeButton);
   handleLeft.append(windowActions);
@@ -308,7 +337,7 @@
       host.style.height = `${MINIMIZED_SIZE}px`;
       host.style.resize = "none";
       list.hidden = true;
-      minimizeButton.textContent = "+";
+      minimizeIcon.setAttribute("d", "M5 12h14M12 5v14");
       minimizeButton.title = "展開字幕";
       minimizeButton.setAttribute("aria-label", "展開字幕");
       return;
@@ -320,7 +349,7 @@
     host.style.width = `${expandedWidth}px`;
     host.style.height = `${expandedHeight}px`;
     host.style.resize = "none";
-    minimizeButton.textContent = "−";
+    minimizeIcon.setAttribute("d", "M5 12h14");
     minimizeButton.title = "最小化字幕";
     minimizeButton.setAttribute("aria-label", "最小化字幕");
     clampCurrentPosition();
