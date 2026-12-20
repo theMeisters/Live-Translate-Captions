@@ -10,7 +10,11 @@
 2. 在 Chrome 網址列輸入 `chrome://extensions/`，開啟右上角「開發人員模式」。
 3. 選「載入未封裝項目」，選取直接包含 `manifest.json` 的資料夾。重新整理已開啟的 Archive 分頁。
 4. 點 Chrome 工具列的擴充功能圖示，開啟 Live Translate Captions。只在插件設定中填入自己的 [Gemini API Key](https://aistudio.google.com/apikey)，選擇輸出語言。不要把金鑰貼到網站、留言或 GitHub。
-5. 在 Archive 播放一首歌，點「啟用翻譯」。若 Chrome 詢問分享來源，選正在播放的分頁並分享分頁音訊。結束時點「停止翻譯」。
+5. 在 Archive 播放一首歌，點「啟用翻譯」。結束時點「停止翻譯」。
+
+**重開 Chrome 或換到新分頁時**，請先在要翻譯的分頁按一次快捷鍵（預設 Alt + Shift + L，Mac 為 Option + Shift + L），或點工具列的 Live Translate Captions 圖示。這會開關面板，不會自動翻譯。接著按「開始翻譯」或 Archive 的「啟用翻譯」。尚未授權時只顯示提示，不會跳出分享視窗。
+
+若快捷鍵無效或想換按鍵，請在插件設定中點「開關面板快捷鍵」右側的按鈕，或開啟 `chrome://extensions/shortcuts`，在 Live Translate Captions 下設定「啟用擴充功能」。
 
 Google 會接收翻譯音訊，可能產生 API 費用。請先確認自己的配額與[價格](https://ai.google.dev/gemini-api/docs/pricing)。插件要求所有網站的存取權限，安裝前請閱讀隱私說明。如不接受這些權限，無須安裝也能使用 Archive。
 
@@ -24,7 +28,11 @@ HACHI Archive 用の非公式リアルタイム翻訳字幕です。PC 版 Chrom
 2. Chrome で `chrome://extensions/` を開き、右上の「デベロッパー モード」をオンにします。
 3. 「パッケージ化されていない拡張機能を読み込む」で `manifest.json` が入ったフォルダを選び、Archive を再読み込みします。
 4. ツールバーの Live Translate Captions を開き、ご自身の [Gemini API キー](https://aistudio.google.com/apikey) を拡張機能の設定に入力します。「輸出語言」で翻訳先の言語を選びます。キーをサイトや GitHub に貼り付けないでください。
-5. Archive で動画を再生して「啟用翻譯」を押します。共有を求められたら再生中のタブとタブ音声を選び、終了時に「停止翻譯」を押します。
+5. Archive で動画を再生して「啟用翻譯」を押します。終了時に「停止翻譯」を押します。
+
+**Chrome の再起動後や新しいタブを開いたとき**は、翻訳するタブでショートカット（初期設定は Alt + Shift + L、Mac は Option + Shift + L）を押すか、ツールバーの Live Translate Captions アイコンを一度クリックしてください。パネルが開閉します。翻訳は自動では始まりません。「開始翻譯」または Archive の「啟用翻譯」を押してください。許可がない場合はメッセージのみ表示し、共有ウィンドウは開きません。
+
+キーが使えない場合や変更したい場合は、設定の「開關面板快捷鍵」の右側にあるボタン、または `chrome://extensions/shortcuts` から Live Translate Captions のショートカットを設定してください。
 
 全サイトへのアクセス権限が必要です。翻訳中の音声は Google に送信されます。[API 料金](https://ai.google.dev/gemini-api/docs/pricing)と利用枠を事前にご確認ください。更新時は元のフォルダに上書きし、拡張機能とサイトを再読み込みしてください。
 

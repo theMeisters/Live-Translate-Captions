@@ -164,6 +164,7 @@ a:focus-visible {
   font-weight: 600;
 }
 .settings[open] > summary { border-bottom: 1px solid var(--line); }
+.shortcut-row,
 .settings > label {
   display: flex;
   align-items: center;
@@ -173,6 +174,7 @@ a:focus-visible {
   border-bottom: 1px solid var(--line);
   font-size: 0.8125rem;
 }
+.shortcut-row { padding-block: 4px; flex-wrap: wrap; }
 .settings > label:last-child { border-bottom: 0; }
 .settings input[type="password"],
 .settings select {

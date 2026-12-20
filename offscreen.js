@@ -220,7 +220,7 @@ function dropQueuedVoice() {
   }
 }
 
-async function start({ apiKey, streamId, settings, intoCall, glossary, closeHint, config, captureSource = "tab", mediaContext = null }) {
+async function start({ apiKey, streamId, settings, intoCall, glossary, closeHint, config, mediaContext = null }) {
   await ensureContexts();
   await stop();
   state.settings = settings;
@@ -249,7 +249,7 @@ async function start({ apiKey, streamId, settings, intoCall, glossary, closeHint
   // side panel reports the error and goes back to Idle while the tab keeps
   // translating out loud, with no button that admits it is running.
   try {
-    await openDirections(settings, streamId, glossary, captureSource);
+    await openDirections(settings, streamId, glossary);
   } catch (err) {
     await stop();
     throw err;
@@ -261,18 +261,15 @@ async function start({ apiKey, streamId, settings, intoCall, glossary, closeHint
 }
 
 /** Whichever of the two directions is switched on, each with its own session. */
-async function openDirections(settings, streamId, glossary, captureSource = "tab") {
+async function openDirections(settings, streamId, glossary) {
   if (settings.tabEnabled) {
     if (!streamId) throw new Error(t("errNoStreamId"));
     state.tabStream = await navigator.mediaDevices.getUserMedia({
       audio: {
-        mandatory: { chromeMediaSource: captureSource === "desktop" ? "desktop" : "tab", chromeMediaSourceId: streamId },
+        mandatory: { chromeMediaSource: "tab", chromeMediaSourceId: streamId },
       },
     });
-    if(captureSource!=='desktop')startPassthrough(state.tabStream);
-    else for(const track of state.tabStream.getAudioTracks())track.addEventListener('ended',()=>{
-      chrome.runtime.sendMessage({target:'sw',type:'stop'}).catch(()=>{});
-    },{once:true});
+    startPassthrough(state.tabStream);
     state.tab = openDirection(
       "tab",
       state.tabStream,

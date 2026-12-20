@@ -15,7 +15,6 @@ import {mediaSegment, acceptsMediaPayload} from './lib/media-boundary.js';
 
 import { captureAuthorizedLabTab } from './lib/lab-quick-capture.js';
 import { closeLabTranslation } from './lib/lab-player-close.js';
-import { requestLabAudioCapture, handleLabCaptureMessage, closeLabCaptureWindow, cancelLabAudioCapture } from './lib/lab-capture.js';
 import { callMicOn, loadSettings, requireApiKey } from "./lib/settings.js";
 import { ensureGlossary } from "./lib/glossary.js";
 import { preflight } from "./lib/preflight.js";
@@ -164,11 +163,9 @@ function requireLabSender(sender) {
 }
 async function handle(msg, sender) {
   switch (msg.type) {
-    case 'labCaptureResult':
-    case 'labCaptureHeartbeat':return handleLabCaptureMessage(msg,sender);
     case 'labStart':
       requireLabSender(sender);
-      if(labStartBusy)throw Error('請先完成目前的分頁分享視窗。');
+      if(labStartBusy)throw Error('正在啟動翻譯，請稍候。');
       labStartBusy=true;
       const epoch=(labStartEpoch.get(sender.tab.id)||0)+1;labStartEpoch.set(sender.tab.id,epoch);
       try{return await start(sender.tab.id,true,()=>labStartEpoch.get(sender.tab.id)===epoch);}finally{labStartBusy=false;}
@@ -178,7 +175,6 @@ async function handle(msg, sender) {
       return closeLabTranslation(sender.tab.id,{
         invalidate:id=>{const epoch=(labStartEpoch.get(id)||0)+1;labStartEpoch.set(id,epoch);return epoch;},
         isCurrent:(id,epoch)=>labStartEpoch.get(id)===epoch,
-        cancelPicker:cancelLabAudioCapture,
         getOwner:async()=>(await chrome.storage.session.get('runTabId')).runTabId,
         stop,
       });
@@ -598,24 +594,24 @@ async function currentConfig({ force = false, settings } = {}) {
   return ensureConfig({ version: version(), force });
 }
 
-async function start(panelTabId = null, labPicker = false, isAllowed = () => true) {
+async function start(panelTabId = null, fromArchive = false, isAllowed = () => true) {
   // A page drawer is not the translating page. Resolve the
   // remembered toolbar tab first, so a restart of that same page remains valid.
   const selectedTab = await targetTab(panelTabId).catch(() => null);
   const selectedUrl = safeUrl(selectedTab?.url);
   const startupId=crypto.randomUUID();
-  if(!labPicker&&selectedUrl&&ARCHIVE_ORIGINS.includes(selectedUrl.origin)){
+  if(!fromArchive&&selectedUrl&&ARCHIVE_ORIGINS.includes(selectedUrl.origin)){
     const epoch=(labStartEpoch.get(selectedTab.id)||0)+1;labStartEpoch.set(selectedTab.id,epoch);
     isAllowed=()=>labStartEpoch.get(selectedTab.id)===epoch;
-    if(!labVideoId(selectedUrl))throw Error('請先在 LAB 播放一支影片，再啟動翻譯。');
+    if(!labVideoId(selectedUrl))throw Error('請先在 Archive 播放一支影片，再啟動翻譯。');
   }
   if(selectedUrl && labVideoId(selectedUrl)) {
     const results=await chrome.scripting.executeScript({target:{tabId:selectedTab.id},func:()=>document.querySelector('#hachi-player-clock')?.dataset.active==='true'});
-    if(!results[0]?.result) throw new Error('請先在 LAB 播放一支影片，再啟動翻譯。');
+    if(!results[0]?.result) throw new Error('請先在 Archive 播放一支影片，再啟動翻譯。');
   }
   await refuseSecondRun(selectedTab?.id ?? panelTabId);
   const configured=await loadSettings();
-  const settings=labPicker?{...configured,tabEnabled:true,micEnabled:false}:configured;
+  const settings=fromArchive?{...configured,tabEnabled:true,micEnabled:false}:configured;
   if (!settings.tabEnabled && !settings.micEnabled) {
     throw new Error(t("errNoDirection"));
   }
@@ -650,19 +646,11 @@ async function start(panelTabId = null, labPicker = false, isAllowed = () => tru
   // grant is what allows any of it.
   let tab = null;
   let streamId = null;
-  let captureWindowId = null;
-  let captureSource = "tab";
   let tabId = null;
   if (settings.tabEnabled) {
     tab = selectedTab || await targetTab(panelTabId);
     tabId = tab.id;
-    try {
-      if(!labPicker)streamId = await chrome.tabCapture.getMediaStreamId({ targetTabId: tabId });
-    } catch (err) {
-      // The one failure users actually hit: the extension was never invoked on
-      // this tab, or the invocation lapsed when the tab navigated.
-      throw new Error(t("errClickIcon", [err.message]));
-    }
+    if (!fromArchive) streamId = await captureAuthorizedLabTab(tabId);
   } else {
     tab = selectedTab;
   }
@@ -678,29 +666,25 @@ async function start(panelTabId = null, labPicker = false, isAllowed = () => tru
 
   await ensureOffscreen();
   if(!isAllowed())throw Error('播放器已關閉，已取消啟動翻譯。');
-  if(labPicker){const capture=await captureAuthorizedLabTab(tabId,reason=>requestLabAudioCapture(tabId,reason));streamId=capture.streamId;captureWindowId=capture.windowId;captureSource=capture.captureSource;}
-  if(!isAllowed()){await closeLabCaptureWindow(captureWindowId);throw Error('播放器已關閉，已取消啟動翻譯。');}
+  if (fromArchive) streamId = await captureAuthorizedLabTab(tabId);
+  if (!isAllowed()) throw Error('播放器已關閉，已取消啟動翻譯。');
   await chrome.storage.session.set({ mediaTrackingTabId:tabId, mediaClock:null, translationState:{phase:'connecting',updatedAt:Date.now()} });
   if(tabId!=null) await chrome.scripting.executeScript({target:{tabId},files:['content/archive-hosts.js','content/media-clock.js']}).catch(()=>{});
   const initialId=labVideoId(safeUrl(tab?.url));
   const archiveMediaContext=initialId?{id:initialId,title:tab.title||"HACHI",token:crypto.randomUUID()}:null;
   await chrome.storage.session.set({runTabId:tab?.id ?? null,runStartId:startupId,archiveMediaContext});
-  let started;
-  try {
-    if(!isAllowed())throw Error('播放器已關閉，已取消啟動翻譯。');
-    started = await toOffscreen({
+  if(!isAllowed())throw Error('播放器已關閉，已取消啟動翻譯。');
+  const started = await toOffscreen({
     type: "start",
     mediaContext:archiveMediaContext,
     apiKey,
     streamId,
-    captureSource,
     settings,
     intoCall,
     glossary,
     closeHint,
     config,
   });
-  } finally { await closeLabCaptureWindow(captureWindowId); }
   if(!isAllowed()){
     const owner=await chrome.storage.session.get(['runTabId','runStartId']);
     if(owner.runTabId===tab?.id&&owner.runStartId===startupId)await stop().catch(()=>{});
@@ -1196,7 +1180,7 @@ async function reinjectDue() {
  * nothing else.
  */
 chrome.tabs.onRemoved.addListener(async (tabId) => {
-  labStartEpoch.delete(tabId);cancelLabAudioCapture(tabId);
+  labStartEpoch.delete(tabId);
   const { captionTabId, callTabId, runTabId } = await chrome.storage.session.get([
     "captionTabId",
     "callTabId",

@@ -20,6 +20,10 @@
     <section class="controls"><button id="start" class="primary">開始翻譯</button><button id="stop">停止翻譯</button></section>
     <details class="settings" open>
       <summary>設定</summary>
+      <div class="shortcut-row">
+        <span>開關面板快捷鍵</span>
+        <button type="button" id="shortcut" class="text-button" title="在 Chrome 自訂快捷鍵">自訂快捷鍵 ↗</button>
+      </div>
       <label><span>Gemini API key</span><input id="apiKey" type="password" autocomplete="off" placeholder="AIza…"></label>
       <label><span>輸入語言</span><select id="sourceLanguage"></select></label>
       <label><span>輸出語言</span><select id="targetLanguage"></select></label>

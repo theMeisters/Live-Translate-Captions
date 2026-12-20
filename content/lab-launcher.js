@@ -6,7 +6,7 @@
  if(!button||!settings)return;
  let running=false,busy=false,alive=true,operationVersion=0;
  const pane=document.querySelector('#watch-pane');
- button.dataset.extensionReady=settings.dataset.extensionReady='1.9.14';
+ button.dataset.extensionReady=settings.dataset.extensionReady='1.9.15';
  if(/Extension context invalidated|插件已重新載入/i.test(status?.textContent||''))notice('');
  function notice(text){if(status){status.textContent=text||'';status.hidden=!text;}}
  function render(){button.disabled=busy;button.textContent=busy?'處理中…':running?'停止翻譯':'啟用翻譯';}
@@ -19,7 +19,7 @@
   const text=String(error?.message||error);
   if(/Extension context invalidated|extension.*invalidated/i.test(text)){
    teardown();delete button.dataset.extensionReady;delete settings.dataset.extensionReady;busy=false;render();
-   notice('插件已重新載入，請重新整理 LAB，或從工具列開啟新版插件。');
+   notice('插件已重新載入，請重新整理 Archive，再用快捷鍵或工具列開啟插件。');
   }else notice(text);
  }
  async function click(event){

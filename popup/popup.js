@@ -351,6 +351,25 @@ chrome.runtime.onMessage.addListener((message) => {
   else if (message.type === "status" && message.status === "error") showError(message.detail);
 });
 
+const shortcut = element("shortcut");
+async function refreshShortcut() {
+  const commands = await chrome.commands.getAll().catch(() => []);
+  const key = commands.find(command => command.name === "_execute_action")?.shortcut;
+  shortcut.textContent = key ? key + " · 修改 ↗" : "未設定 · 自訂 ↗";
+}
+shortcut.addEventListener("click", async () => {
+  try {
+    await chrome.tabs.create({ url: "chrome://extensions/shortcuts" });
+  } catch {
+    showError("請在 Chrome 網址列輸入 chrome://extensions/shortcuts 修改快捷鍵。");
+  }
+});
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) refreshShortcut();
+});
+window.addEventListener("focus", refreshShortcut);
+refreshShortcut();
+
 async function initialize() {
   fillLanguages();
   bindScrollActivity(controls.historyList);

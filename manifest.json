@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Live Translate Captions",
-  "version": "1.9.14",
+  "version": "1.9.15",
   "description": "Translate current-tab audio into responsive YouTube-style captions.",
   "default_locale": "en",
   "minimum_chrome_version": "116",
@@ -11,8 +11,7 @@
     "storage",
     "tabs",
     "activeTab",
-    "scripting",
-    "desktopCapture"
+    "scripting"
   ],
   "host_permissions": [
     "<all_urls>",
@@ -21,6 +20,11 @@
   "background": {
     "service_worker": "service-worker.js",
     "type": "module"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+L" }
+    }
   },
   "action": {
     "default_title": "Live Translate Captions",
