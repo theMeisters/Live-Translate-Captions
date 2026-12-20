@@ -15,6 +15,9 @@
   --hover: #595b65;
   --switch-track: #676a77;
   --switch-on: #e7cd8e;
+  --status-danger: #e97770;
+  --status-success: #5ec78c;
+  --status-wait: #e7cd8e;
   --danger: #efb39b;
   --danger-bg: rgb(239 179 155 / 12%);
   --danger-line: rgb(239 179 155 / 38%);
@@ -37,6 +40,9 @@
     --hover: #e6eaf0;
     --switch-track: #b4becb;
     --switch-on: #586b86;
+    --status-danger: #c4514b;
+    --status-success: #3e855c;
+    --status-wait: #b78122;
     --danger: #a34f46;
     --danger-bg: rgb(163 79 70 / 9%);
     --danger-line: rgb(163 79 70 / 35%);
@@ -59,46 +65,49 @@ main { padding: 16px; }
 .app-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 6px 10px;
   margin-bottom: 14px;
 }
 
 h1 {
   font-size: 1.0625rem;
   line-height: 1.3;
-  margin: 0 0 3px;
+  margin: 0;
   font-weight: 600;
 }
 
-.app-header p {
-  margin: 0;
-  color: var(--muted);
+.connection-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 3px 10px;
+  border-radius: 999px;
   font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--muted);
+  background: var(--tile);
+  border: 1px solid color-mix(in srgb, var(--text) 11%, transparent);
 }
 
 #dot {
-  width: 10px;
-  height: 10px;
-  flex: 0 0 10px;
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
   border-radius: 50%;
-  border: 2px solid var(--muted);
+  border: 2px solid var(--status-danger);
   background: transparent;
+  transition: background .2s, border-color .2s;
 }
-#dot.active {
-  background: #52916c;
-  border-color: #52916c;
-  box-shadow: 0 0 0 3px rgb(82 145 108 / 18%);
+#dot.active:not(.failed) {
+  background: var(--status-success);
+  border-color: var(--status-success);
 }
-#dot.reconnecting {
-  background: #e6bd39;
-  border-color: #e6bd39;
-  box-shadow: none;
-}
-#dot.failed {
-  background: var(--danger);
-  border-color: var(--danger);
-  box-shadow: none;
+#dot.active.reconnecting:not(.failed) {
+  background: var(--status-wait);
+  border-color: var(--status-wait);
 }
 
 .controls {
